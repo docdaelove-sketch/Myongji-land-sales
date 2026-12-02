@@ -8,11 +8,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
 
     :root {
       --font-ko: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
       --font-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       --font-display-en: 'Cinzel', serif;
     }
 
@@ -24,12 +25,19 @@
       transition: background-color 0.3s ease;
     }
 
-    /* 영문 모드 시 타이포그래피 및 레이아웃 최적화 */
+    /* 영문·중문 모드 시 타이포그래피 및 레이아웃 최적화 */
     html[lang="en"] body {
       font-family: var(--font-en);
     }
     html[lang="en"] .font-display {
       font-family: var(--font-display-en);
+    }
+    html[lang="zh-CN"] body {
+      font-family: var(--font-zh);
+    }
+    html[lang="zh-CN"] .fluid-body-text {
+      word-break: normal;
+      line-height: 1.75;
     }
 
     /* VVIP Luxury Palette (Burgundy & Gold) */
@@ -166,13 +174,16 @@
           <a href="#sec-contact" data-i18n="nav_contact" class="px-2.5 py-1 border border-yellow-500 hover:bg-yellow-500/20 rounded-md transition text-theme-gold font-bold">VIP 상담</a>
         </nav>
 
-        <!-- 언어 전환 버튼 -->
+        <!-- 언어 전환 버튼 (KR / EN / CN) -->
         <div class="flex items-center gap-0.5 bg-black/60 border border-yellow-500/60 p-0.5 rounded-full shadow-inner shrink-0 ml-1">
-          <button type="button" onclick="setLanguage('ko')" class="lang-btn px-2.5 py-0.5 text-xs font-bold rounded-full flex items-center gap-1" data-lang-target="ko">
+          <button type="button" onclick="setLanguage('ko')" class="lang-btn px-2 sm:px-2.5 py-0.5 text-xs font-bold rounded-full flex items-center gap-1" data-lang-target="ko">
             <span>🇰🇷</span> KR
           </button>
-          <button type="button" onclick="setLanguage('en')" class="lang-btn px-2.5 py-0.5 text-xs font-bold rounded-full flex items-center gap-1" data-lang-target="en">
+          <button type="button" onclick="setLanguage('en')" class="lang-btn px-2 sm:px-2.5 py-0.5 text-xs font-bold rounded-full flex items-center gap-1" data-lang-target="en">
             <span>🇺🇸</span> EN
+          </button>
+          <button type="button" onclick="setLanguage('zh')" class="lang-btn px-2 sm:px-2.5 py-0.5 text-xs font-bold rounded-full flex items-center gap-1" data-lang-target="zh">
+            <span>🇨🇳</span> CN
           </button>
         </div>
       </div>
@@ -654,7 +665,7 @@
               <div class="p-4 bg-red-50/70 rounded-xl border-2 border-theme-gold/80 flex items-center justify-between">
                 <div>
                   <span data-i18n="growth_mj_label" class="text-xs text-theme-red font-bold block">부산 강서구 명지동 권역 누적 상승률</span>
-                  <span class="text-2xl font-black text-theme-red">+52.8% <span class="text-xs font-bold text-yellow-700">(+10.3%p 초과)</span></span>
+                  <span class="text-2xl font-black text-theme-red">+52.8% <span data-i18n="growth_mj_excess" class="text-xs font-bold text-yellow-700">(+10.3%p 초과)</span></span>
                 </div>
                 <div class="w-10 h-10 rounded-full bg-[#8a1c14] text-white flex items-center justify-center font-black shadow-md">
                   TOP
@@ -672,7 +683,7 @@
               NOW
             </div>
             <div class="relative z-10 space-y-3">
-              <div class="inline-flex items-center gap-2 bg-yellow-400 text-[#4a0905] font-black text-xs md:text-sm px-3.5 py-1.5 rounded-full shadow-md animate-pulse">
+              <div data-i18n="banner_golden_badge" class="inline-flex items-center gap-2 bg-yellow-400 text-[#4a0905] font-black text-xs md:text-sm px-3.5 py-1.5 rounded-full shadow-md animate-pulse">
                 ⚡ STRATEGIC ENTRY TIMING · 투자 골든타임
               </div>
               <h4 data-i18n="banner_golden_h4" class="fluid-card-title font-black text-yellow-400 tracking-tight leading-snug drop-shadow-lg">
@@ -942,7 +953,7 @@
         step1_title: "Why Korea? Why Busan?",
         step1_subtitle: "기한부 대여가 아닌 ‘100% 완전 소유권’의 대한민국, 그리고 서울 규제를 우회하는 부산",
 
-        tbl_title: "토지 제도 핵심 비교: 기한부 ‘임대권(Leasehold)’ vs 대한민국의 ‘영구 소유권(Freehold)’",
+        tbl_title: "<span>⚖️</span> 토지 제도 핵심 비교: 기한부 ‘임대권(Leasehold)’ vs 대한민국의 ‘영구 소유권(Freehold)’",
         th_item: "비교 항목",
         th_lease: "기한부 임대 토지 (Leasehold)",
         th_freehold: "대한민국 영구 소유권 (Fee-Simple Freehold)",
@@ -980,10 +991,10 @@
         infra_main_desc: "글로벌 VIP 투자자가 가장 주목하는 국제공항, 명문 교육, 대형 의료, 럭셔리 유통이 집중되어 있습니다.",
         infra_airport_time: "차로 15분",
         infra_airport_name: "가덕도 신공항",
-        infra_airport_desc: "미주, 유럽 및 아시아 전역과 직항으로 연결되는 동남권 유일의 24시간 관문 공항입니다. 개항 시점 전후로 상업지 시세 폭등이 확실시되는 '선취매 골든타임'의 핵심 동력입니다.",
+        infra_airport_desc: "미주, 유럽 및 아시아 주요 도시와의 직항 연결이 기대되는 동남권 핵심 24시간 관문 공항입니다. 개항 전후로 상업지 가치 상승이 기대되는 '선취매 골든타임'의 핵심 동력입니다.",
         infra_school_time: "차로 5분",
         infra_school_name: "영국 로얄러셀스쿨",
-        infra_school_desc: "영국 왕실이 직접 후원하는 명문 사립 K-12 국제학교. 국내외 제한 규제 없이 영국 본교와 동일한 공인 학위를 취득할 수 있는 최상위 글로벌 교육 거점입니다.",
+        infra_school_desc: "영국 왕실 후원 전통을 지닌 명문 사립 K-12 국제학교(예정). 영국 본교와 동일한 공인 교육과정 및 자격(GCSE·A-Level 등)을 이수할 수 있는 최상위 글로벌 교육 거점입니다.",
         infra_hosp_time: "차로 3분",
         infra_hosp_name: "명지 부민병원",
         infra_hosp_desc: "서부산 최대 500병상 규모의 초대형 종합병원. 심뇌혈관 및 관절 전문 센터를 기반으로 고소득 VIP 의료 관광객과 실버 웰니스 수요를 흡수하는 안정적인 메디컬 인프라를 제공합니다.",
@@ -1049,10 +1060,12 @@
         growth_comp_badge: "부산 16개 구·군 중 독보적 1위",
         growth_busan_label: "부산광역시 전체 평균 누적 상승률",
         growth_mj_label: "부산 강서구 명지동 권역 누적 상승률",
+        growth_mj_excess: "(+10.3%p 초과)",
         growth_footer_note: "※ 명지국제신도시 1·2단계, 에코델타시티 조성 및 가덕도 신공항 특별법 통과 등으로 부산 전체 평균 상승 곡선을 지속적으로 압도하고 있습니다.",
 
-        banner_golden_h4: "\"가덕도 신공항 완공 및 트램 개통 전, 지금이 가장 저렴한 마지막 진입 타이밍입니다.\"",
-        banner_golden_p: "해운대 평당 시세의 절반 수준에 불과한 저평가 구간인 지금, <strong>100% 완전 영구 소유권</strong>을 선점하십시오. 대규모 관문 공항 및 국제학교 개교 시점에는 절대 이 가격에 매입할 수 없습니다. <strong>오늘의 분양가가 내일의 가장 저렴한 기준점</strong>이 됩니다.",
+        banner_golden_badge: "⚡ STRATEGIC ENTRY TIMING · 투자 골든타임",
+        banner_golden_h4: "\"가덕도 신공항 완공 및 트램 개통 전, 지금이 가장 합리적인 선점 타이밍입니다.\"",
+        banner_golden_p: "해운대 우동 아파트 평당 시세의 절반 수준에 불과한 저평가 구간인 지금, <strong>100% 완전 영구 소유권</strong>을 선점하십시오. 대규모 관문 공항 및 국제학교 개교 이후에는 이 가격대에 진입하기 어렵습니다. <strong>오늘의 매매가가 내일의 가장 합리적인 기준점</strong>이 될 수 있습니다.",
 
         bm_title: "가치 극대화를 위한 6대 추천 사업 모델",
         bm_subtitle: "대형 인프라와 영구 오션뷰를 100% 활용하여 막대한 수익을 창출하는 맞춤형 BM",
@@ -1102,8 +1115,8 @@
       },
 
       en: {
-        page_title: "Busan Myeongji Prime Commercial Land | 100% Fee-Simple Freehold & VIP Asset",
-        hdr_title: "Busan Myeongji Prime Commercial Land",
+        page_title: "Busan Myeongji Prime Commercial Land | 100% Freehold Ownership & VIP Asset",
+        hdr_title: "Busan Myeongji Smart City Prime Commercial Land",
         hdr_subtitle: "100% Freehold Commercial Land",
         nav_why: "Why Korea & Busan?",
         nav_solution: "Prime Location",
@@ -1111,86 +1124,86 @@
         nav_legal: "Freehold & Visa",
         nav_contact: "VIP Inquiry",
 
-        hero_badge: "📍 3237-9 Myeongji-dong, Gangseo-gu, Busan (Commercial Zone: 21,101 sq ft / 1,960.4 ㎡ / 593 pyeong)",
+        hero_badge: "📍 3237-9 Myeongji-dong, Gangseo-gu, Busan (General Commercial Zone: 21,101 sq ft / 1,960.4 ㎡ / 593 pyeong)",
         hero_title_line1: "Not Land Leased, But Land Bequeathed",
         hero_title_line2: "Elevate One Generation's Investment into an Enduring Legacy",
         hero_box_quote: "\"The Definitive Distinction Between Finite Leaseholds and True Generational Freehold Assets.\"",
-        hero_box_desc: "Escape restrictive leasehold expiration terms and metropolitan regulatory constraints. Secure 100% Fee-Simple Absolute Freehold ownership—constitutionally and statutorily protected under South Korean Civil Law—at the premier maritime commercial nexus of Northeast Asia.",
+        hero_box_desc: "Move beyond finite land leaseholds and Seoul's stringent regulatory barriers. Secure 100% full private ownership (freehold-equivalent)—protected under the Constitution and Civil Act of South Korea—at the premier maritime commercial hub of Northeast Asia.",
 
         step1_tag: "National & Metropolitan Advantage",
         step1_title: "Why South Korea? Why Busan?",
-        step1_subtitle: "100% Perpetual Freehold Title in South Korea — Strategic Gateway Free from Metropolitan Constraints",
+        step1_subtitle: "100% Perpetual Freehold Ownership in South Korea — Strategic Gateway Beyond Seoul's Restrictions",
 
-        tbl_title: "Core Real Estate Comparison: Finite Leasehold vs. 100% Fee-Simple Freehold in South Korea",
+        tbl_title: "<span>⚖️</span> Core Land Tenure Comparison: Finite Leasehold vs. South Korea's Perpetual Freehold",
         th_item: "Comparison Metric",
         th_lease: "Finite Leasehold System",
-        th_freehold: "South Korea Fee-Simple Freehold",
+        th_freehold: "South Korea Perpetual Freehold",
         td_nature_label: "Underlying Ownership",
-        td_nature_lease: "<strong>State/Public Ownership</strong> (Finite Long-term Lease)",
-        td_nature_freehold: "<strong>100% Private Property Rights Guaranteed by Civil Law</strong>",
+        td_nature_lease: "<strong>State or Freeholder Ownership</strong> (Finite Long-term Lease)",
+        td_nature_freehold: "<strong>100% Private Property Rights Protected under the Constitution & Civil Act</strong>",
         td_title_label: "Legal Title Form",
-        td_title_lease: "Temporary Right to Use (Reversion & Termination Risk)",
-        td_title_freehold: "<strong>100% Fee-Simple Absolute Freehold</strong> (Land & Building)",
+        td_title_lease: "Temporary Right to Use (Renewal & Reversion Risk at Expiry)",
+        td_title_freehold: "<strong>100% Full Private Ownership (Freehold-Equivalent)</strong> — Land & Building",
         td_term_label: "Holding Duration",
         td_term_lease: "Commercial 40–50 yrs / Residential 70 yrs (Renewal Risk)",
-        td_term_freehold: "<strong>Perpetual & Indefinite Holding (No Expiration)</strong>",
+        td_term_freehold: "<strong>Perpetual & Indefinite Holding (No Statutory Expiration)</strong>",
         td_inh_label: "Inheritance & Transfer",
-        td_inh_lease: "Remaining tenure only (Subject to state recapture)",
-        td_inh_freehold: "<strong>Unrestricted Multi-Generational Transfer, Sale & Bequest</strong>",
+        td_inh_lease: "Remaining lease tenure only (Subject to expiry conditions)",
+        td_inh_freehold: "<strong>Legally Protected Multi-Generational Inheritance, Gifting & Sale</strong>",
 
         busan_card_title: "Busan: South Korea's Second Metropolis & Global Maritime Hub",
-        busan_card_desc: "Busan hosts the world's 6th-busiest container port and stands as the maritime gateway to Northeast Asia. Offering an open seaside metropolitan ecosystem akin to Singapore, mild four-season climate, and world-class infrastructure, it is rapidly rising as a secure safe haven for international capital.",
+        busan_card_desc: "Busan hosts one of the world's top container ports and stands as the maritime gateway to Northeast Asia. Offering an open seaside metropolitan ecosystem akin to Hong Kong and Singapore, a mild four-season climate, and premier coastal infrastructure, it is rising as a stable destination for international capital.",
         busan_callout_1: "✈️ Strategic Aviation Hub Within 2–3 Hours of Major Asian Financial Centers",
-        busan_callout_2: "A sovereign safe-haven for global family offices seeking wealth preservation and capital growth",
+        busan_callout_2: "A resilient destination for global family offices seeking wealth preservation and long-term capital growth",
 
         seoul_badge: "Metropolitan Barrier Solved",
         seoul_card_title: "Why Busan Rather Than Seoul? (Regulatory Clarity)",
-        seoul_card_desc: "The Seoul Metropolitan Area currently enforces stringent speculative restrictions on foreign real estate acquisitions, including mandatory physical residency.",
-        seoul_list_1: "<strong>Seoul Capital Area:</strong> Mandatory transaction permits and 183-day strict physical living requirements",
-        seoul_list_2: "<strong>Seoul Capital Area:</strong> Punitive acquisition tax surcharges and exhaustive capital origin audits",
-        seoul_list_3: "<strong>Busan Myeongji:</strong> Free from foreign purchase restrictions, eligible for FDI tax benefits & transparent fund repatriation",
-        seoul_footer_callout: "💡 The smartest strategic avenue to acquire 100% perpetual commercial freehold in South Korea without capital hurdles.",
+        seoul_card_desc: "The Seoul Metropolitan Area currently imposes strict owner-occupancy requirements and the Land Transaction Permit System on property acquisitions, including purchases by foreign nationals.",
+        seoul_list_1: "<strong>Seoul Capital Area:</strong> Designated Land Transaction Permit zones with mandatory owner-occupancy requirements",
+        seoul_list_2: "<strong>Seoul Capital Area:</strong> Heavy multi-property tax surcharges and rigorous capital-source audits",
+        seoul_list_3: "<strong>Busan Myeongji:</strong> Free from Seoul's permit-zone hurdles (standard foreign acquisition reporting applies), with potential FDI tax incentives subject to eligibility",
+        seoul_footer_callout: "💡 A strategic, transparent avenue to acquire 100% perpetual commercial land ownership in South Korea beyond metropolitan regulatory hurdles.",
 
         step2_tag: "The Ultimate Solution",
         step2_title: "The Prime Destination: Busan 'Myeongji Smart New City'",
-        step2_subtitle: "Convergence of 4 Anchor Megaprojects, 113,000 Household Demographic, and 3-Sided Ocean Corner",
+        step2_subtitle: "Convergence of 4 Anchor Mega-Infrastructures, 113,000-Household Catchment, and 3-Sided Ocean Corner",
 
         infra_main_title: "Four Anchor Mega-Infrastructures Within a 15-Minute Radius",
-        infra_main_desc: "Concentrating 24/7 aviation, British royal-patron K-12 education, tertiary healthcare, and premier luxury retail.",
+        infra_main_desc: "Concentrating an international gateway airport, prestigious British K-12 education, major healthcare, and large-scale luxury retail.",
         infra_airport_time: "15 Mins Away",
-        infra_airport_name: "Gadeokdo New International Airport",
-        infra_airport_desc: "The Southeast economic zone's premier 24/7 offshore gateway connecting direct long-haul flights worldwide. Prime golden-window entry ahead of operational commissioning.",
+        infra_airport_name: "Gadeokdo New International Airport (Planned)",
+        infra_airport_desc: "Planned as the Southeast economic zone's 24-hour international gateway with expected long-haul connectivity across Asia, Europe, and the Americas—a major catalyst for pre-opening commercial land appreciation.",
         infra_school_time: "5 Mins Away",
-        infra_school_name: "Royal Russell School Busan Campus",
-        infra_school_desc: "Prestigious British K-12 independent school under Royal Patronage. Grants identical UK accredited qualifications with open enrollment free from overseas residency prerequisites.",
+        infra_school_name: "Royal Russell School Busan (Planned)",
+        infra_school_desc: "Prestigious British K-12 independent international school with Royal Patronage heritage, offering UK-accredited curricula and qualifications (GCSE & A-Level) subject to school admission guidelines.",
         infra_hosp_time: "3 Mins Away",
-        infra_hosp_name: "Bumin Hospital Medical Center",
-        infra_hosp_desc: "Western Busan's largest 500-bed tertiary general hospital with renowned cardiovascular and orthopedic specialty institutes, anchoring VIP healthcare and wellness demand.",
+        infra_hosp_name: "Myeongji Bumin Hospital",
+        infra_hosp_desc: "Western Busan's major 500-bed general hospital featuring specialized cardiovascular and orthopedic centers, anchoring high-net-worth medical tourism and senior wellness demand.",
         infra_mall_time: "10 Mins Away",
-        infra_mall_name: "The Hyundai Busan",
-        infra_mall_desc: "Premier luxury retail and lifestyle complex spanning equivalent to 15 standard football fields, driving mega-regional consumer inflows across metropolitan Busan.",
+        infra_mall_name: "The Hyundai Busan (Under Development)",
+        infra_mall_desc: "A flagship luxury retail and lifestyle complex under development spanning an area equivalent to roughly 15 soccer pitches, projected to draw massive regional consumer traffic and boost surrounding commercial yields.",
 
-        pop_title: "Gateway to 113,000-Household Residential Belt with Continuous Influx",
-        pop_subtitle: "The sole high-growth demographic corridor in Busan attracting affluent younger professionals across three master-planned smart cities.",
+        pop_title: "Gateway to a 113,000-Household Residential Belt with Continuous Influx",
+        pop_subtitle: "The sole high-growth demographic corridor in Busan attracting affluent younger families across three master-planned new towns.",
         pop_card1_h: "🏢 Myeongji International City (54K) + Eco Delta City (30K)",
-        pop_card1_p: "State-of-the-art smart city innovation hub and multinational corporate corridor",
-        pop_card2_h: "🌊 Myeongji Ocean City (29K) Established Population",
-        pop_card2_p: "Stable high-income coastal residential community and active waterfront park pedestrian flow",
+        pop_card1_p: "State-of-the-art smart city innovation hub and global business corridor catchment",
+        pop_card2_h: "🌊 Myeongji Ocean City (29K) Established Community",
+        pop_card2_p: "Stable high-income coastal residential community with active waterfront park footfall",
         pop_card3_h: "🚆 Gangseo Light-Rail Tram Terminal (Planned) Frontage",
-        pop_card3_p: "Immediate transit nexus concentrating multimodal commuter and visitor traffic directly at parcel",
+        pop_card3_p: "Direct transit nexus concentrating commuter and visitor traffic immediately in front of the parcel",
 
         site_adv_title: "Parcel 3237-9 Distinctive Edge: 3-Sided Corner Exposure & Unobstructed Ocean Views",
-        site_adv_desc: "Situated on an <strong>exceptional 3-sided thoroughfare corner for maximum visibility</strong>. Fronting a protected coastal promenade and maritime park, ensuring <strong>permanent, unobstructed southeast ocean sightlines</strong> that cannot be blocked by future developments.",
+        site_adv_desc: "Situated on an <strong>exceptional 3-sided thoroughfare corner for maximum visibility</strong>. Directly fronting a coastal waterfront park and sea promenade, ensuring <strong>permanent, unobstructed southeast ocean views</strong> protected from future construction.",
 
         daewoo_badge: "Existing Commercial Pavilion by Top-Tier Contractor",
-        daewoo_tag: "Approx. $2.6M USD (₩3.5B) Asset Transfer Option Negotiable",
-        daewoo_title: "Turnkey Commercial Architecture Ready for Immediate Repurposing",
-        daewoo_desc: "The site hosts a premium commercial pavilion and VIP lounge constructed by Daewoo E&C. Eligible buyers can negotiate complimentary takeover of high-grade steel framework, modern facade, and HVAC systems—allowing rapid turnkey renovation into a flagship retail hub, clinic, or private club within 45 days.",
+        daewoo_tag: "Approx. US$2.6M (₩3.5 Billion) Structure Transfer Negotiable",
+        daewoo_title: "Turnkey Commercial Architecture Ready for Rapid Repurposing",
+        daewoo_desc: "The site hosts a premium commercial pavilion and VIP lounge constructed and operated by a Tier-1 Korean builder (Daewoo E&C). Buyers may negotiate complimentary transfer of the structural steel frame, facade, and HVAC systems—enabling rapid turnkey remodeling into a flagship store, clinic, or private club within ~45 days.",
         daewoo_note: "※ Rendered image for conceptual reference only",
 
-        map_section_title: "🗺️ Geographic Verification & Ground Satellite (Google Map)",
-        map_section_desc: "3237-9 Myeongji-dong, Gangseo-gu, Busan (Three-sided corner parcel fronting Ocean Promenade)",
-        map_open_btn: "🗺️ Open in Google Maps Fullscreen",
+        map_section_title: "🗺️ Geographic Verification & Site Location (Google Map)",
+        map_section_desc: "3237-9 Myeongji-dong, Gangseo-gu, Busan (3-sided corner parcel fronting Myeongji Ocean City Waterfront Park)",
+        map_open_btn: "🗺️ Open in Google Maps",
 
         spec_title: "📍 Property Specifications & Valuation (Google Map & Metrics)",
         spec_subtitle: "Key Land Metrics for 3237-9 Myeongji-dong & Global Valuation Equivalents",
@@ -1198,90 +1211,273 @@
         spec_area_val: "21,101 sq ft",
         spec_area_sub: "1,960.4 ㎡ (593.0 pyeong)",
         spec_price_label: "Offering Price / Valuation",
-        spec_price_val: "~$8,500,000 USD",
-        spec_price_sub: "₩11.5 Billion KRW (Long-Term Ground Lease Negotiable)",
+        spec_price_val: "₩11.5B KRW",
+        spec_price_sub: "≈ US$8.5M (Long-Term Ground Lease Negotiable)",
         spec_unit_label: "Unit Price per Area",
         spec_unit_val: "~$404 / sq ft",
-        spec_unit_sub: "approx. $4,350 / ㎡ (₩5.86M KRW / ㎡)",
+        spec_unit_sub: "approx. $4,345 / ㎡ (₩5.87M KRW / ㎡)",
         spec_pyeong_label: "Price per Pyeong",
-        spec_pyeong_val: "~$14,360 USD",
+        spec_pyeong_val: "~$14,360 / pyeong",
         spec_pyeong_sub: "approx. ₩19.39M KRW / pyeong",
-        spec_note_fx: "※ Exchange benchmark: 1 USD ≈ 1,350 KRW (Subject to real-time market rates; Ground lease terms negotiable)",
-        spec_note_daewoo: "★ Existing commercial structure (~$2.6M USD value) eligible for complimentary transfer negotiation",
+        spec_note_fx: "※ Benchmark FX: 1 USD ≈ 1,350 KRW (Actual settlement based on KRW; Ground Lease terms negotiable)",
+        spec_note_daewoo: "★ Existing commercial pavilion (approx. ₩3.5B / US$2.6M value) eligible for complimentary transfer negotiation",
 
-        chart2_h5: "Pyeong Valuation Gap: Haeundae 3 Prime Districts vs. Myeongji Commercial Corridor",
-        chart2_desc: "Myeongji's compelling pricing upside and valuation headroom compared to traditional prime coastal districts (U-dong, Jung-dong, Jaesong-dong)",
-        chart2_gap_label: "Valuation Discount vs. Haeundae U-dong",
-        chart2_gap_val: "~56% Undervalued (High Capital Upside)",
-        chart2_col1_h: "🏙️ Haeundae Coastal Benchmark",
-        chart2_col1_p: "Centum & Marine City command $18,500–$28,800/pyeong, creating elevated capital thresholds and plateauing yield trajectories.",
-        chart2_col2_h: "🚀 Myeongji Rapid Gap Convergence",
-        chart2_col2_p: "Priced at only ~$12,800/pyeong (under half of Haeundae), Myeongji offers accelerated appreciation propelled by new airport and tram connectivity.",
-        chart2_col3_h: "💎 Substantial Margin of Safety",
-        chart2_col3_p: "As surrounding residential market values appreciate steadily, this 3-sided corner commercial asset commands maximized FAR utility and rental yields.",
+        chart2_h5: "Apartment Price per Pyeong: Haeundae 3 Prime Districts vs. Myeongji-dong",
+        chart2_desc: "Residential apartment price gap between Busan's established luxury coastal districts (Haeundae U-dong, Jung-dong, Jaesong-dong) and Myeongji-dong, illustrating Myeongji's entry-price advantage",
+        chart2_gap_label: "Price Gap vs. Haeundae U-dong",
+        chart2_gap_val: "~56% Lower (Strong Catch-Up Potential)",
+        chart2_col1_h: "🏙️ Haeundae Prime Districts (U·Jung·Jaesong)",
+        chart2_col1_p: "Apartment prices around Marine City & Centum City average ₩25M–₩39M (~$18,500–$28,900)/pyeong, creating high entry barriers and slower incremental yield growth.",
+        chart2_col2_h: "🚀 Myeongji's Rapid Valuation Catch-Up",
+        chart2_col2_p: "Residential apartment prices average ~₩17.3M (~$12,800)/pyeong—less than half of Haeundae U-dong—creating strong momentum ahead of the new airport, school, and tram.",
+        chart2_col3_h: "💎 Margin of Safety for Commercial Land",
+        chart2_col3_p: "As surrounding residential values climb steadily, this 3-sided corner commercial parcel is positioned to capture rising FAR utility and prime commercial rental yields.",
 
-        chart3_h5: "10-Year Cumulative Land Price Trend in Myeongji (2016~2026)",
-        chart3_desc: "Official Ministry of Land, Infrastructure & Transport Data · Myeongji Corridor recorded cumulative <strong class=\"text-theme-red font-black\">+52.8% capital growth</strong>",
-        chart3_gap_label: "Excess Growth vs. Busan Average",
+        chart3_h5: "10-Year Cumulative Land Price Trend in Myeongji (2016–2026)",
+        chart3_desc: "Based on Ministry of Land & Korea Real Estate Board indices · Myeongji Corridor recorded cumulative <strong class=\"text-theme-red font-black\">+52.8% land price growth</strong>",
+        chart3_gap_label: "Outperformance vs. Busan Avg.",
         chart3_gap_val: "+10.3%p Outperformance",
-        growth_comp_title: "📊 Direct 10-Year Cumulative Land Appreciation Benchmark",
-        growth_comp_badge: "Ranked #1 Across All 16 Busan Municipalities",
+        growth_comp_title: "📊 Direct 10-Year Cumulative Land Appreciation Comparison",
+        growth_comp_badge: "Leading Growth Among Busan's 16 Districts",
         growth_busan_label: "Busan Metropolitan Citywide Average Growth",
-        growth_mj_label: "Myeongji Gangseo-gu Corridor Growth",
-        growth_footer_note: "※ Consistently outperforming metropolitan averages driven by Eco Delta Smart City and Gadeokdo International Airport Special Act infrastructure.",
+        growth_mj_label: "Myeongji, Gangseo-gu Corridor Growth",
+        growth_mj_excess: "(+10.3%p Above Avg.)",
+        growth_footer_note: "※ Consistently outperforming Busan's citywide average, propelled by Myeongji International City Phases 1–2, Eco Delta Smart City, and the Gadeokdo Airport Special Act. (Reference data; past trends do not guarantee future returns.)",
 
-        banner_golden_h4: "\"Strategic Entry Ahead of Airport Completion and Tram Operation — Optimal Valuation Window.\"",
-        banner_golden_p: "Secure <strong>100% Fee-Simple Absolute Title</strong> during this undervalued window at nearly half the price of eastern coastal peers. Pre-operational pricing benchmarks represent tomorrow's lowest baseline. Long-term ground lease structures are also open for negotiation.",
+        banner_golden_badge: "⚡ STRATEGIC ENTRY TIMING · INVESTMENT WINDOW",
+        banner_golden_h4: "\"Strategic Entry Ahead of Airport Completion and Tram Launch — Optimal Valuation Window.\"",
+        banner_golden_p: "Secure <strong>100% Full Perpetual Ownership</strong> while local pricing remains well below eastern coastal districts. Pre-opening pricing ahead of major airport and international school milestones offers a compelling entry baseline. Long-term ground lease structures are also open for negotiation.",
 
         bm_title: "Six High-Yield Business Models for Value Maximization",
-        bm_subtitle: "Customized institutional development concepts leveraging multi-modal infrastructure and permanent ocean panoramas",
+        bm_subtitle: "Tailored commercial concepts leveraging surrounding mega-infrastructures and permanent ocean panoramas",
         bm_reason_label: "💡 Strategic Rationale:",
         bm1_h: "Premium Silver Wellness & Care Resort",
-        bm1_p: "High-end senior convalescent and wellness pavilion powered by advanced South Korean healthcare.",
-        bm1_reason: "Direct synergy with Bumin Hospital (3 mins away) and therapeutic ocean park surroundings.",
-        bm2_h: "VIP Luxury Postnatal & Spa Retreat",
-        bm2_p: "Hotel-grade private postnatal sanctuary and tailored wellness spa catering to affluent new parents.",
-        bm2_reason: "High concentration of affluent young families across 113,000 households and immediate hospital proximity.",
-        bm3_h: "Global Academy & International Prep Hub",
-        bm3_p: "Elite college prep, language institute, and STEM/arts academy campus.",
-        bm3_reason: "Early capture of elite international school families gravitating around the Royal Russell School campus.",
-        bm4_h: "Medical Aesthetics & Anti-Aging Clinic",
-        bm4_p: "Cutting-edge regenerative stem-cell therapy, dermatology, and K-beauty wellness anchor.",
-        bm4_reason: "Direct inbound medical tourism via Gadeokdo International Airport with standout 3-sided visibility.",
-        bm5_h: "Luxury Boutique Flagship & Tax-Free Hub",
-        bm5_p: "Large-scale duty-free showroom, international designer boutique, or curated lifestyle complex.",
-        bm5_reason: "Complementary footfall alongside 'The Hyundai Busan' (10 mins away), tapping regional shoppers.",
-        bm6_h: "Oceanfront Fine Dining & Private Club",
-        bm6_p: "Panoramic ocean-facing culinary lounge, members-only executive club, and rooftop artisan bakery cafe.",
-        bm6_reason: "Permanent southeast coastal views establishing the premier landmark destination across western Busan.",
+        bm1_p: "High-end senior convalescent and wellness residence powered by advanced South Korean medical care.",
+        bm1_reason: "Direct synergy with Myeongji Bumin Hospital (3 mins away) and therapeutic waterfront park views.",
+        bm2_h: "VIP Luxury Postnatal Care & Spa",
+        bm2_p: "Hotel-grade private postnatal sanctuary and bespoke wellness spa for affluent young families.",
+        bm2_reason: "Strong affluent young-parent demographic across 113,000 households with nearby general hospital support.",
+        bm3_h: "Global Education & International Prep Hub",
+        bm3_p: "Elite international school prep, VIP language institute, and arts/athletics academy campus.",
+        bm3_reason: "Early capture of international school families and high-income parents clustering around Royal Russell School.",
+        bm4_h: "Global Medical Aesthetics & Anti-Aging Clinic",
+        bm4_p: "High-end K-beauty dermatology, aesthetic medicine, and anti-aging wellness hub (subject to local medical licensing).",
+        bm4_reason: "Inbound medical tourism via Gadeokdo International Airport paired with standout 3-sided corner visibility.",
+        bm5_h: "Luxury Boutique Flagship & Tax-Refund Hub",
+        bm5_p: "Large-scale duty-free/tax-refund showroom and curated luxury brand flagship space for international visitors.",
+        bm5_reason: "Complementary shopping corridor alongside 'The Hyundai Busan' (10 mins away), drawing regional shoppers.",
+        bm6_h: "Oceanfront Fine Dining Lounge & Private Club",
+        bm6_p: "Panoramic ocean-facing culinary lounge, private executive club, and large rooftop artisan bakery cafe.",
+        bm6_reason: "Permanent southeast coastal views positioning the site as a landmark weekend destination for all three new towns.",
 
-        legal_title: "100% Perpetual Freehold Title & D-8 Investor Visa Framework",
-        legal_subtitle: "Generational multi-generational asset transfer free from finite leasehold termination risks",
+        legal_title: "100% Perpetual Ownership & D-8 Corporate Investor Visa",
+        legal_subtitle: "Multi-generational asset transfer free from finite leasehold expiration risks",
         visa_badge: "Dependent Family Residency",
-        visa_h3: "D-8 Foreign Direct Investment (FDI) Visa & Residency Pathways",
-        visa_p: "Establishing a foreign-invested corporation (FDI) to acquire commercial real estate allows eligible investors, spouses, and minor children to obtain Korean residency (F-3 visas), with potential legal pathways toward South Korean Permanent Residency (F-5) upon sustained business operations.",
-        visa_disclaimer: "※ Visa issuance and permanent residency are subject to South Korean Immigration Acts, capital thresholds, and business approvals. Specialized Korean legal counsel is facilitated.",
-        freehold_badge: "100% Fee-Simple Freehold",
-        freehold_h3: "True Multi-Generational Wealth Protected by Civil Statute",
-        freehold_p: "Unlike finite 40~70 year leaseholds subject to reversion, South Korean Civil Law accords <strong>100% complete Fee-Simple Absolute Freehold ownership</strong> covering both land and improvements, with unrestricted constitutional protection for inheritance, gifting, and capital repatriation.",
+        visa_h3: "D-8 Corporate Investment (FDI) Visa & Long-Term Residency Pathway",
+        visa_p: "When establishing a qualifying foreign-invested corporation (FDI) in Korea to operate a commercial enterprise, the investor may apply for a D-8 visa, and spouses and minor children may apply for F-3 dependent status. Sustained qualifying business operations may provide a legal pathway toward Korean Permanent Residency (F-5).",
+        visa_disclaimer: "※ Visa issuance and F-5 permanent residency are subject to South Korean Immigration Act requirements, capital thresholds, and government review. Dedicated Korean legal counsel is available.",
+        freehold_badge: "100% Perpetual Ownership",
+        freehold_h3: "True Multi-Generational Asset Protected by Civil Law",
+        freehold_p: "Unlike finite 40–70 year leaseholds subject to expiration risk, South Korean Civil Law and Real Estate Registration Law accord <strong>100% full perpetual ownership (freehold-equivalent)</strong> over both land and buildings, legally safeguarding inheritance, gifting, and sale across generations.",
 
-        chart1_h3: "Perpetual Asset Value Preservation Benchmark",
-        chart1_desc: "South Korean Perpetual Freehold vs. Finite 70-Year Leasehold Depreciation",
-        chart1_footer_callout: "💡 While finite leasehold rights mathematically depreciate toward zero at maturity, freehold corner commercial land represents a perpetual capital compounder.",
+        chart1_h3: "Perpetual Ownership vs. Leasehold Value Concept",
+        chart1_desc: "Illustrative comparison: Perpetual Ownership vs. Finite 70-Year Leasehold (Conceptual simulation)",
+        chart1_footer_callout: "💡 Unlike finite leasehold rights whose remaining tenure declines toward expiry, freehold corner commercial land has no statutory expiration date. (Illustrative chart only; not a guarantee of future returns.)",
 
-        contact_title: "Private Consultation & Due Diligence Inquiry",
-        contact_subtitle: "Your premier sovereign safe haven and commercial trophy asset in Northeast Asia.<br>Available for <strong class=\"text-white border-b-2 border-theme-gold\">Outright Purchase (Sale) or Long-Term Ground Lease</strong>.<br><span class=\"text-yellow-300 font-bold mt-2 block\">Dedicated Executive Consultation for Family Offices & Institutional Buyers.</span>",
+        contact_title: "Private Consultation & Site Due Diligence Inquiry",
+        contact_subtitle: "A premier commercial trophy asset in Northeast Asia's maritime gateway.<br>Available for <strong class=\"text-white border-b-2 border-theme-gold\">Outright Purchase (Sale) or Long-Term Ground Lease</strong>.<br><span class=\"text-yellow-300 font-bold mt-2 block\">Dedicated Executive Consultation for VVIP Investors & Institutional Buyers.</span>",
         contact_company: "Neo Housing Co., Ltd.",
         contact_qr_badge: "💬 1:1 VIP Direct Consultation",
-        contact_qr_desc: "Scan QR code to initiate private messaging with our investment director",
+        contact_qr_desc: "Scan the QR code to connect directly with our dedicated investment advisor",
 
-        footer_target: "\"Prepared exclusively for qualified institutional investors, family offices, and authorized brokers.\"",
-        footer_disclaimer: "⚠️ Real estate laws, tax regulations, and immigration procedures are subject to statutory amendments. All commercial terms, zoning specifications, and permits are subject to formal due diligence and contractual execution.",
-        footer_rights: "Busan Myeongji Smart City Prime Commercial Freehold Offering Memorandum"
+        footer_target: "\"Prepared exclusively for global VIP investors, family offices, and authorized brokerage partners.\"",
+        footer_disclaimer: "⚠️ Real estate policies, tax laws, and immigration regulations are subject to statutory change. All figures, FX rates, and charts are for reference only and do not constitute investment, legal, or tax advice. Final terms are subject to formal due diligence and contract execution.",
+        footer_rights: "Busan Myeongji Smart City Prime Commercial Land Offering Memorandum"
+      },
+
+      zh: {
+        page_title: "釜山鸣旨高端商业地块 | 永久所有权 & VIP尊享资产",
+        hdr_title: "釜山鸣旨智慧城市高端商业地块",
+        hdr_subtitle: "100% 永久所有权商业用地",
+        nav_why: "为什么选韩国与釜山？",
+        nav_solution: "核心区位 & 优势",
+        nav_bm: "收益模式",
+        nav_legal: "永久产权·签证",
+        nav_contact: "VIP 咨询",
+
+        hero_badge: "📍 釜山广域市江西区（Gangseo-gu）鸣旨洞 3237-9（一般商业用地 1,960.4㎡ / 约 2.94亩 / 593坪）",
+        hero_title_line1: "并非租赁的土地，而是世代传承的资产",
+        hero_title_line2: "一次远见布局，铸就世代传承的家族资产",
+        hero_box_quote: "“有期限的使用权土地，与可依法世代传承的真正实物资产之间的本质区别。”",
+        hero_box_desc: "超越有期限土地使用权与首尔都市圈严格的交易管控，依法取得受韩国宪法与民法保障的100%完全私有土地所有权（无固定使用年限），抢占东北亚海洋枢纽釜山的核心商业地块。",
+
+        step1_tag: "National & Metropolitan Advantage",
+        step1_title: "为什么选择韩国？为什么是釜山？",
+        step1_subtitle: "并非有期限使用权，而是可依法登记永久所有权的韩国，以及避开首尔高门槛管控的釜山",
+
+        tbl_title: "<span>⚖️</span> 土地制度核心对比：有期限“租赁使用权（Leasehold）” vs 韩国“永久所有权（Freehold）”",
+        th_item: "比较项目",
+        th_lease: "有期限租赁/使用权模式（Leasehold）",
+        th_freehold: "韩国永久所有权（无固定期限）",
+        td_nature_label: "土地本质权利",
+        td_nature_lease: "<strong>国家或出租方所有</strong>（有期限长期使用）",
+        td_nature_freehold: "<strong>韩国宪法及民法依法保障个人私有财产权</strong>",
+        td_title_label: "持有权利形态",
+        td_title_lease: "有期限的土地使用权（期满面临续期或政策变动）",
+        td_title_freehold: "土地及地上建筑物一体的<strong>100%完全所有权</strong>",
+        td_term_label: "持有期限",
+        td_term_lease: "商业用地通常40~50年 / 住宅70年（到期需按规定续期）",
+        td_term_freehold: "<strong>无固定使用期限（永久登记持有）</strong>",
+        td_inh_label: "资产继承与转让",
+        td_inh_lease: "仅承继剩余使用年限",
+        td_inh_freehold: "<strong>依法保障世代自由继承、赠与及公开市场转让</strong>",
+
+        busan_card_title: "韩国第二大城市、世界级海洋国际大都市——釜山",
+        busan_card_desc: "釜山拥有全球排名前列的集装箱枢纽港，是东北亚海洋物流与国际商务的核心门户。如同香港、新加坡一样，这座开放型海滨都市凭借四季温和的气候与完善的海洋基础设施，正迅速成为全球高净值人士稳健配置海外实物资产的重要枢纽。",
+        busan_callout_1: "✈️ 距上海、北京等亚洲核心城市仅约2~3小时航程",
+        busan_callout_2: "连接大中华区与东北亚经济圈，是兼具地理便利性与长期稳健性的海外资产配置优选地",
+
+        seoul_badge: "避开首都圈高门槛管控",
+        seoul_card_title: "为什么现在选釜山而不是首尔？（政策环境对比）",
+        seoul_card_desc: "目前，韩国首尔及首都圈对不动产交易实施严格的土地交易许可制与义务实住规定，对外籍买家的准入门槛较高。",
+        seoul_list_1: "<strong>首尔首都圈：</strong>多处被指定为土地交易许可区域，未满足义务实住条件者购置受限",
+        seoul_list_2: "<strong>首尔首都圈：</strong>多套房产购置面临较高税负及严格的资金来源核查",
+        seoul_list_3: "<strong>釜山鸣旨：</strong>无首尔许可区式严苛限购门槛（依法办理外籍取得申报即可），符合条件的外商投资企业可依法申请相关税收优惠",
+        seoul_footer_callout: "💡 避开首尔首都圈繁复的交易限制，依法在韩国核心海滨商业区取得永久土地所有权的明智之选。",
+
+        step2_tag: "The Ultimate Solution",
+        step2_title: "因此，理想答案就在这里——釜山“鸣旨新城”",
+        step2_subtitle: "4大核心超级基础设施、11.3万户新城庞大需求与三面转角永久海景的稀缺结合",
+
+        infra_main_title: "辐射15分钟车程圈的西釜山4大核心超级基础设施",
+        infra_main_desc: "国际航空枢纽、英国名校国际教育、大型综合医疗及旗舰高端购物中心高度汇聚于此。",
+        infra_airport_time: "车程约15分钟",
+        infra_airport_name: "加德岛新机场（规划建设中）",
+        infra_airport_desc: "规划打造为连接亚洲、欧美主要城市的韩国东南部24小时国际门户机场。作为区域发展的核心引擎，有望在建设及开通前后持续带动周边商业用地价值提升。",
+        infra_school_time: "车程约5分钟",
+        infra_school_name: "英国皇家罗素学校（规划入驻）",
+        infra_school_desc: "拥有英国皇室赞助传统的知名私立K-12国际学校，提供与英国总校接轨的国际课程及权威学历资格（如GCSE/A-Level，具体招生标准以校方官方政策为准）。",
+        infra_hosp_time: "车程约3分钟",
+        infra_hosp_name: "鸣旨富民医院",
+        infra_hosp_desc: "西釜山大型综合医院（约500张床位），以心脑血管及关节专科见长，为高端医疗旅游客群与品质康养社区提供就近、可靠的医疗配套支持。",
+        infra_mall_time: "车程约10分钟",
+        infra_mall_name: "The Hyundai 釜山（筹建中）",
+        infra_mall_desc: "规划规模相当于约15个足球场的大型高端综合零售购物中心，建成后有望强力汇聚釜山及庆南广域消费客流，进一步提升本地块的商业租金与资产价值。",
+
+        pop_title: "西釜山11.3万户住宅带门户，人口持续净流入的核心板块",
+        pop_subtitle: "釜山全境罕见的年轻高收入家庭持续净流入区域，稳居三大规划新城的中心交汇点。",
+        pop_card1_h: "🏢 鸣旨国际新城（5.4万户）+ Eco Delta City（3.0万户）",
+        pop_card1_p: "代表西釜山的国家级智慧城市与国际商务枢纽腹地客群",
+        pop_card2_h: "🌊 鸣旨海洋城（2.9万户）成熟定居社区",
+        pop_card2_p: "海滨高收入住宅区的稳定消费力与水滨公园日常客流保障",
+        pop_card3_h: "🚆 江西线有轨电车终点站（规划中）正前方",
+        pop_card3_p: "四通八达的轨道交通枢纽节点，将大量通勤及商业客流直接引入地块门前",
+
+        site_adv_title: "鸣旨 3237-9 的独家优势：三面转角高曝光 & 无遮挡永久海景",
+        site_adv_desc: "稳居十字路口<strong>三面转角位置，商业展示面与能见度极佳</strong>；地块正前方紧邻水滨公园步道与大海，未来无新增建筑遮挡，让您长久坐拥<strong>“朝东南无遮挡永久海景视野”</strong>。",
+
+        daewoo_badge: "韩国一线建筑商建造的既有高端建筑",
+        daewoo_tag: "价值约35亿韩元既有建筑设施可协商无偿承接",
+        daewoo_title: "韩国一线大型建筑商（大宇建设）建造运营的高端商业建筑承接良机",
+        daewoo_desc: "本地块现建有韩国一线建筑商（大宇建设）作为高端VIP样板房及会所使用的高规格建筑。签约时可协商无偿承接其坚固钢结构、现代外立面及空调暖通等全套设施，最快约45天（1.5个月）即可灵活改造为品牌旗舰店、医疗康养机构或私人会所并投入运营。",
+        daewoo_note: "※ 本图片为便于理解而制作的建筑效果示意图",
+
+        map_section_title: "🗺️ 地块实际位置确认 (Google Map)",
+        map_section_desc: "釜山广域市江西区（Gangseo-gu）鸣旨洞 3237-9（紧邻鸣旨海洋城水滨公园的三面转角商业地块）",
+        map_open_btn: "🗺️ 在谷歌地图中查看大图",
+
+        spec_title: "📍 地块实景位置 & 交易规格 (Google Map & Valuation)",
+        spec_subtitle: "釜山鸣旨洞 3237-9 号核心土地参数及人民币参考折算",
+        spec_area_label: "土地面积 / Land Area",
+        spec_area_val: "1,960.4 ㎡",
+        spec_area_sub: "约 2.94 亩 (593.0坪 / 21,101 sq ft)",
+        spec_price_label: "挂牌总价 / Offering Price",
+        spec_price_val: "115亿韩元",
+        spec_price_sub: "约 5,745万元人民币（可协商长期租赁）",
+        spec_unit_label: "每平方米单价 / Unit Price",
+        spec_unit_val: "约 2.93万元 / ㎡",
+        spec_unit_sub: "约 586.6万韩元 / ㎡",
+        spec_pyeong_label: "每亩单价 / Price per Mu",
+        spec_pyeong_val: "约 1,954万元 / 亩",
+        spec_pyeong_sub: "约 39.1亿韩元 / 亩（1,939万韩元/坪）",
+        spec_note_fx: "※ 参考汇率：1 CNY ≈ 200.17 KRW（实际交易以韩元签约及当日汇率为准；支持长期土地租赁洽谈）",
+        spec_note_daewoo: "★ 既有高端建筑（大宇建设样板房，建造成本约35亿韩元）可协商无偿转让",
+
+        chart2_h5: "海云台区主要3个洞 vs 釜山江西区鸣旨洞公寓每坪售价对比",
+        chart2_desc: "对比釜山传统海滨富人区（海云台佑洞·中洞·栽松洞）住宅行情，展现鸣旨洞显著的价格优势与成长空间",
+        chart2_gap_label: "较海云台佑洞价格差距",
+        chart2_gap_val: "低约 56%（具备显著补涨空间）",
+        chart2_col1_h: "🏙️ 海云台区（佑洞·中洞·栽松洞）行情",
+        chart2_col1_p: "以Marine City、Centum City为代表，公寓均价已达每坪2,500万~3,900万韩元，入场门槛较高，边际涨幅趋缓。",
+        chart2_col2_h: "🚀 釜山江西区鸣旨洞的估值追赶",
+        chart2_col2_p: "住宅公寓均价约每坪1,730万韩元，仅为海云台佑洞的约四成至五成，在新机场、国际学校与有轨电车规划推动下，正迎来东西部价差缩小的机遇期。",
+        chart2_col3_h: "💎 商业用地买家的稳健安全边际",
+        chart2_col3_p: "随着周边住宅价值与高收入人口稳步提升，作为三面转角一般商业用地的本地块，未来在容积率开发与商业租金回报方面极具潜力。",
+
+        chart3_h5: "釜山江西区鸣旨洞板块土地价格10年累计走势 (2016~2026)",
+        chart3_desc: "参考韩国国土交通部及韩国不动产院官方地价变动指数 · 鸣旨板块近10年累计 <strong class=\"text-theme-red font-black\">上涨 +52.8%</strong>",
+        chart3_gap_label: "较釜山整体超额涨幅",
+        chart3_gap_val: "领先 +10.3%p",
+        growth_comp_title: "📊 10年累计地价涨幅直接对比",
+        growth_comp_badge: "位居釜山16个区·郡前列",
+        growth_busan_label: "釜山广域市整体平均累计涨幅",
+        growth_mj_label: "釜山江西区鸣旨洞板块累计涨幅",
+        growth_mj_excess: "（领先 +10.3%p）",
+        growth_footer_note: "※ 受益于鸣旨国际新城1·2期、Eco Delta City智慧城市建设及加德岛新机场特别法推进，板块地价表现持续领先釜山平均水平。（历史参考数据，不构成未来收益承诺）",
+
+        banner_golden_badge: "⚡ STRATEGIC ENTRY TIMING · 投资布局窗口期",
+        banner_golden_h4: "“在加德岛新机场及有轨电车正式开通前，当下正是极具性价比的提前布局窗口。”",
+        banner_golden_p: "趁区域行情仍显著低于海云台等东部成熟板块之际，提前锁定<strong>100%无期限商业土地所有权</strong>。待国际机场与名校配套逐步落地后，区域商业地价门槛预计将进一步抬升。本资产亦欢迎洽谈长期租赁合作。",
+
+        bm_title: "实现资产价值最大化的 6大推荐商业模式",
+        bm_subtitle: "充分结合周边超级基础设施与永久海景资源，量身定制的高回报商业业态",
+        bm_reason_label: "💡 推荐理由：",
+        bm1_h: "高端康养社区 & 疗养中心",
+        bm1_p: "依托韩国先进医疗资源与海滨静谧环境，打造高品质银发康养及健康管理中心。",
+        bm1_reason: "距富民医院仅约3分钟车程，就近医疗保障与永久海景康养环境形成绝佳协同。",
+        bm2_h: "顶级 VIP 产后护理中心 & SPA",
+        bm2_p: "面向新兴富裕家庭产妇的酒店式私密月子会所与定制化营养理疗中心（须依法办理相关许可）。",
+        bm2_reason: "11.3万户新城汇聚大量年轻高收入家庭，且紧邻大型综合医院，安全便利。",
+        bm3_h: "国际教育 & 升学培训中心",
+        bm3_p: "融合国际学校升学指导、VIP语言培训与艺体课程的一站式高端教育枢纽。",
+        bm3_reason: "精准承接皇家罗素学校周边汇聚的国际学生及高收入家长社群需求。",
+        bm4_h: "国际医美 & 抗衰老健康机构",
+        bm4_p: "聚焦韩国高端皮肤美容、健康抗衰及医疗旅游服务的高品质机构（须符合韩国医疗法规及执业许可）。",
+        bm4_reason: "依托未来加德岛新机场带来的国际医疗旅游客流与三面转角的醒目展示面。",
+        bm5_h: "退税旗舰店 & 奢侈品买手集合馆",
+        bm5_p: "面向国际游客的免税/退税购物（Tax Refund）及高端设计师品牌大型集合空间。",
+        bm5_reason: "与约10分钟车程外的 The Hyundai 釜山形成互补购物动线，高效吸引广域消费客群。",
+        bm6_h: "海景 Fine Dining 酒廊 & 私人会所",
+        bm6_p: "坐拥开阔海景的高端商务私人会所、精致餐饮及大型海景烘焙咖啡馆。",
+        bm6_reason: "凭借朝东南无遮挡永久海景，有望成为西釜山三大新城居民周末打卡的地标名所。",
+
+        legal_title: "100% 永久所有权与 D-8 企业投资签证路径",
+        legal_subtitle: "告别有期限租赁困扰，稳健实现资产的合法登记与跨代传承",
+        visa_badge: "家庭随行居留路径",
+        visa_h3: "D-8 企业投资签证 & 长期居留申请路径",
+        visa_p: "如投资者依法在韩国设立并实际经营外商投资企业（FDI），符合法定条件时可申请 D-8 企业投资签证，配偶及未成年子女亦可申请 F-3 随行居留资格；持续合规经营并满足相关要求后，可进一步规划申请韩国永久居留权（F-5）。",
+        visa_disclaimer: "※ 签证签发及F-5永驻资格均须符合韩国《出入境管理法》及相关投资经营要求，并以韩国法务部审批结果为准；我们可协助对接专业韩国律师团队。",
+        freehold_badge: "100% 永久所有权",
+        freehold_h3: "依法登记、无固定年限的跨代传承实物资产",
+        freehold_p: "不同于存在到期续期问题的有期限土地使用权，依据韩国《民法》及《不动产登记法》，买家可依法取得土地与建筑物的<strong>100%完全所有权</strong>，无固定使用年限，并依法享有自由继承、赠与与转让的权利。",
+
+        chart1_h3: "永久所有权 vs 有期限租赁权价值示意对比",
+        chart1_desc: "概念示意图：韩国永久所有权土地 vs 70年期满使用权土地（非真实收益预测）",
+        chart1_footer_callout: "💡 与剩余年限随时间递减的有期限使用权不同，韩国转角商业用地不设法定使用期限，具备长期资产保值基础。（本图为概念示意图，不代表未来收益保证）",
+
+        contact_title: "私人专属咨询及现场实地考察预约",
+        contact_subtitle: "东北亚核心海滨门户的稀缺三面转角永久商业资产。<br>本资产<strong class=\"text-white border-b-2 border-theme-gold\">不仅可洽谈整体买卖（Sale），亦可洽谈长期租赁（Long-term Ground Lease）</strong>。<br><span class=\"text-yellow-300 font-bold mt-2 block\">我们为全球 VVIP 投资者及机构客户提供一对一专属顾问服务。</span>",
+        contact_company: "Neo Housing 有限公司 (Neo Housing Co., Ltd.)",
+        contact_qr_badge: "💬 WeChat / 1:1 VIP 专属咨询",
+        contact_qr_desc: "扫描二维码，与专属投资顾问直接联系（支持微信/中文咨询）",
+
+        footer_target: "“本提案专为海内外 VIP 投资者、家族办公室及授权合作经纪机构编制。”",
+        footer_disclaimer: "⚠️ 本页面内容仅供参考，不构成投资、法律、税务或移民建议。韩国房地产政策、税法、外汇及出入境法规可能随政策调整而变化，所列汇率、数据与图表均不保证准确或未来实现。最终交易条件请以正式尽职调查及书面合同为准。",
+        footer_rights: "韩国釜山鸣旨智慧城市高端商业地块出售及租赁提案书"
       }
     };
 
-    // 현재 활성화된 언어 상태 ('ko' 또는 'en')
+    // 현재 활성화된 언어 상태 ('ko', 'en', 'zh')
     let currentLang = 'ko';
 
     // Chart.js 인스턴스 전역 참조
@@ -1289,33 +1485,44 @@
     let chartInstance2 = null;
     let chartInstance3 = null;
 
+    // 언어 코드 정규화 ('cn', 'zh-CN' 등 -> 'zh')
+    function normalizeLang(lang) {
+      if (!lang) return null;
+      const lower = String(lang).toLowerCase();
+      if (lower === 'ko' || lower === 'kr') return 'ko';
+      if (lower === 'en') return 'en';
+      if (lower === 'zh' || lower === 'cn' || lower === 'zh-cn') return 'zh';
+      return null;
+    }
+
     // 언어 설정 함수
     function setLanguage(lang) {
-      if (lang !== 'ko' && lang !== 'en') return;
-      currentLang = lang;
+      const normalized = normalizeLang(lang);
+      if (!normalized) return;
+      currentLang = normalized;
 
       // 1. html 태그의 lang 속성 변경
-      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('lang', normalized === 'zh' ? 'zh-CN' : normalized);
 
       // 2. localStorage 및 URL 쿼리스트링 갱신
       try {
-        localStorage.setItem('site_lang', lang);
+        localStorage.setItem('site_lang', normalized);
         const url = new URL(window.location);
-        url.searchParams.set('lang', lang);
+        url.searchParams.set('lang', normalized);
         window.history.replaceState({}, '', url);
       } catch (e) {}
 
       // 3. 언어 토글 버튼 활성 클래스 업데이트
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.getAttribute('data-lang-target') === lang) {
+        if (btn.getAttribute('data-lang-target') === normalized) {
           btn.classList.add('active');
         } else {
           btn.classList.remove('active');
         }
       });
 
-      // 4. DOM 텍스트 교체 (부드러운 페이드 효과)
-      const data = translations[lang];
+      // 4. DOM 텍스트 교체
+      const data = translations[normalized];
       document.title = data.page_title;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1335,22 +1542,31 @@
       const pyeongVal = document.getElementById('spec-pyeong-val');
       const pyeongSub = document.getElementById('spec-pyeong-sub');
 
-      if (lang === 'en') {
+      if (normalized === 'en') {
         if (areaVal) areaVal.innerHTML = '21,101 <span class="text-lg font-semibold text-yellow-300">sq ft</span>';
         if (areaSub) areaSub.innerHTML = '1,960.4 ㎡ (593.0 pyeong)';
-        if (priceVal) priceVal.innerHTML = '~$8.5M <span class="text-lg font-semibold text-white">USD</span>';
-        if (priceSub) priceSub.innerHTML = '₩11.5 Billion KRW (Ground Lease Negotiable)';
+        if (priceVal) priceVal.innerHTML = '₩11.5B <span class="text-lg font-semibold text-white">KRW</span>';
+        if (priceSub) priceSub.innerHTML = '≈ US$8.5M (Long-Term Ground Lease Negotiable)';
         if (unitVal) unitVal.innerHTML = '~$404 <span class="text-lg font-semibold text-yellow-300">/ sq ft</span>';
-        if (unitSub) unitSub.innerHTML = 'approx. $4,350 / ㎡ (₩5.86M / ㎡)';
-        if (pyeongVal) pyeongVal.innerHTML = '~$14,360 <span class="text-lg font-semibold text-white">USD / pyeong</span>';
+        if (unitSub) unitSub.innerHTML = 'approx. $4,345 / ㎡ (₩5.87M / ㎡)';
+        if (pyeongVal) pyeongVal.innerHTML = '~$14,360 <span class="text-lg font-semibold text-white">/ pyeong</span>';
         if (pyeongSub) pyeongSub.innerHTML = 'approx. ₩19.39M KRW / pyeong';
+      } else if (normalized === 'zh') {
+        if (areaVal) areaVal.innerHTML = '1,960.4 <span class="text-lg font-semibold text-yellow-300">㎡</span>';
+        if (areaSub) areaSub.innerHTML = '约 <strong class="text-white">2.94 亩</strong> (593.0坪 / 21,101 sq ft)';
+        if (priceVal) priceVal.innerHTML = '115亿 <span class="text-lg font-semibold text-white">韩元</span>';
+        if (priceSub) priceSub.innerHTML = '约 5,745万元人民币（可协商长期租赁）';
+        if (unitVal) unitVal.innerHTML = '约 2.93万 <span class="text-lg font-semibold text-yellow-300">元 / ㎡</span>';
+        if (unitSub) unitSub.innerHTML = '约 586.6万韩元 / ㎡';
+        if (pyeongVal) pyeongVal.innerHTML = '约 1,954万 <span class="text-lg font-semibold text-white">元 / 亩</span>';
+        if (pyeongSub) pyeongSub.innerHTML = '约 39.1亿韩元 / 亩（1,939万韩元/坪）';
       } else {
         if (areaVal) areaVal.innerHTML = '1,960.4 <span class="text-lg font-semibold text-yellow-300">㎡</span>';
         if (areaSub) areaSub.innerHTML = '593.0평 (21,101 sq ft)';
         if (priceVal) priceVal.innerHTML = '115억 <span class="text-lg font-semibold text-white">원</span>';
         if (priceSub) priceSub.innerHTML = '약 $8,500,000 USD (장기 렌트 협의 가능)';
         if (unitVal) unitVal.innerHTML = '586.6만 <span class="text-lg font-semibold text-yellow-300">원 / ㎡</span>';
-        if (unitSub) unitSub.innerHTML = '약 $404 / sq ft (약 $4,350 / ㎡)';
+        if (unitSub) unitSub.innerHTML = '약 $404 / sq ft (약 $4,345 / ㎡)';
         if (pyeongVal) pyeongVal.innerHTML = '1,939만 <span class="text-lg font-semibold text-white">원 / 평</span>';
         if (pyeongSub) pyeongSub.innerHTML = '약 $14,360 USD / 평';
       }
@@ -1358,28 +1574,40 @@
       // 6. 구글 지도 iframe 언어 매개변수 동기화
       const gmapIframe = document.getElementById('gmap-iframe');
       if (gmapIframe) {
-        gmapIframe.src = `https://maps.google.com/maps?q=부산광역시+강서구+명지동+3237-9&hl=${lang === 'en' ? 'en' : 'ko'}&z=17&output=embed`;
+        const mapHl = normalized === 'en' ? 'en' : (normalized === 'zh' ? 'zh-CN' : 'ko');
+        gmapIframe.src = `https://maps.google.com/maps?q=부산광역시+강서구+명지동+3237-9&hl=${mapHl}&z=17&output=embed`;
       }
 
       // 7. 차트 3종 언어별 리렌더링
-      renderCharts(lang);
+      renderCharts(normalized);
     }
 
     // Chart.js 렌더링 함수
     function renderCharts(lang) {
       const isEn = (lang === 'en');
-      const fontFam = isEn ? "'Inter', sans-serif" : "'Pretendard', sans-serif";
+      const isZh = (lang === 'zh');
+      const fontFam = isEn ? "'Inter', sans-serif" : (isZh ? "'Noto Sans SC', sans-serif" : "'Pretendard', sans-serif");
 
       // Chart 1: Freehold vs Leasehold Value Preservation
       const ctx1 = document.getElementById('chartOwnership').getContext('2d');
       if (chartInstance1) chartInstance1.destroy();
 
-      const labels1 = isEn 
+      const labels1 = isEn
         ? ['Initial', 'Yr 10', 'Yr 20', 'Yr 30', 'Yr 50', 'Yr 70 (Expiry)']
-        : ['매수 시점', '10년 후', '20년 후', '30년 후', '50년 후', '70년 만기'];
+        : isZh
+          ? ['购入时', '10年后', '20年后', '30年后', '50年后', '70年期满']
+          : ['매수 시점', '10년 후', '20년 후', '30년 후', '50년 후', '70년 만기'];
 
-      const ds1Label = isEn ? 'Busan Myeongji (Perpetual Freehold)' : '한국 명지 부지 (실물 영구 소유권)';
-      const ds2Label = isEn ? 'Finite Land Leasehold (Depreciation toward Zero)' : '기한부 임대 토지 (70년 만기 감가)';
+      const ds1Label = isEn
+        ? 'Busan Myeongji (Perpetual Ownership)'
+        : isZh
+          ? '韩国釜山鸣旨地块（永久所有权）'
+          : '한국 명지 부지 (실물 영구 소유권)';
+      const ds2Label = isEn
+        ? 'Finite Land Leasehold (Remaining Tenure)'
+        : isZh
+          ? '有期限租赁土地（剩余年限递减）'
+          : '기한부 임대 토지 (70년 만기 감가)';
 
       chartInstance1 = new Chart(ctx1, {
         type: 'line',
@@ -1438,15 +1666,21 @@
         }
       });
 
-      // Chart 2: Pyeong Price Comparison (Haeundae vs Myeongji)
+      // Chart 2: Apartment Price per Pyeong Comparison (Haeundae vs Myeongji)
       const ctx2 = document.getElementById('chartPriceComparison').getContext('2d');
       if (chartInstance2) chartInstance2.destroy();
 
       const labels2 = isEn
-        ? ['Haeundae U-dong', 'Haeundae Jung-dong', 'Haeundae Jaesong-dong', 'Myeongji Smart City']
-        : ['해운대구 우동 (마린시티)', '해운대구 중동 (엘시티)', '해운대구 재송동 (센텀)', '강서구 명지동 (스마트시티)'];
+        ? ['Haeundae U-dong', 'Haeundae Jung-dong', 'Haeundae Jaesong-dong', 'Myeongji-dong (Gangseo)']
+        : isZh
+          ? ['海云台佑洞 (Marine City)', '海云台中洞 (LCT)', '海云台栽松洞 (Centum)', '釜山江西区鸣旨洞']
+          : ['해운대구 우동 (마린시티)', '해운대구 중동 (엘시티)', '해운대구 재송동 (센텀)', '강서구 명지동 (스마트시티)'];
 
-      const dsBarLabel = isEn ? 'Price per Pyeong (KRW 10K / pyeong)' : '평당 매매가 (만원/평)';
+      const dsBarLabel = isEn
+        ? 'Apartment Price per Pyeong (KRW Millions)'
+        : isZh
+          ? '公寓每坪售价（万韩元/坪）'
+          : '아파트 평당 매매가 (만원/평)';
 
       chartInstance2 = new Chart(ctx2, {
         type: 'bar',
@@ -1478,12 +1712,16 @@
               borderWidth: 1,
               callbacks: {
                 label: function(context) {
-                  const val = context.parsed.y;
+                  const val = context.parsed.y; // in 10,000 KRW (만 원)
                   if (isEn) {
+                    const krwM = (val / 100).toFixed(1).replace(/\.0$/, '');
                     const usdPyeong = Math.round((val * 10000) / 1350);
-                    return `Price: ₩${val.toLocaleString()}0K (~$${usdPyeong.toLocaleString()} USD / pyeong)`;
+                    return `Apt Avg: ₩${krwM}M KRW (~$${usdPyeong.toLocaleString()} USD / pyeong)`;
+                  } else if (isZh) {
+                    const cnySqm = Math.round((val * 10000 / 200.17) / 3.3058);
+                    return `公寓均价: ${val.toLocaleString()}万韩元/坪（约 ${cnySqm.toLocaleString()} 元/㎡）`;
                   } else {
-                    return `평당가: ${val.toLocaleString()}만 원`;
+                    return `아파트 평당가: ${val.toLocaleString()}만 원`;
                   }
                 }
               }
@@ -1495,7 +1733,15 @@
               ticks: {
                 font: { family: fontFam, size: 11, weight: 'bold' },
                 color: '#666',
-                callback: function(value) { return isEn ? '₩' + value + 'M' : value.toLocaleString() + '만'; }
+                callback: function(value) {
+                  if (isEn) {
+                    const m = value / 100;
+                    return '₩' + (Number.isInteger(m) ? m : m.toFixed(1)) + 'M';
+                  } else if (isZh) {
+                    return value.toLocaleString() + '万';
+                  }
+                  return value.toLocaleString() + '만';
+                }
               },
               min: 0,
               max: 4500
@@ -1517,10 +1763,20 @@
 
       const labels3 = isEn
         ? ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026']
-        : ['2016년', '2017년', '2018년', '2019년', '2020년', '2021년', '2022년', '2023년', '2024년', '2025년', '2026년'];
+        : isZh
+          ? ['2016年', '2017年', '2018年', '2019年', '2020年', '2021年', '2022年', '2023年', '2024年', '2025年', '2026年']
+          : ['2016년', '2017년', '2018년', '2019년', '2020년', '2021년', '2022년', '2023년', '2024년', '2025년', '2026년'];
 
-      const ds3LabelMj = isEn ? 'Myeongji Gangseo Corridor (+52.8%)' : '강서구 명지동 권역 누적 상승률 (+52.8%)';
-      const ds3LabelBa = isEn ? 'Busan Metropolitan Average (+42.5%)' : '부산시 전체 평균 누적 상승률 (+42.5%)';
+      const ds3LabelMj = isEn
+        ? 'Myeongji, Gangseo Corridor (+52.8%)'
+        : isZh
+          ? '釜山江西区鸣旨洞板块累计涨幅 (+52.8%)'
+          : '강서구 명지동 권역 누적 상승률 (+52.8%)';
+      const ds3LabelBa = isEn
+        ? 'Busan Metropolitan Average (+42.5%)'
+        : isZh
+          ? '釜山市整体平均累计涨幅 (+42.5%)'
+          : '부산시 전체 평균 누적 상승률 (+42.5%)';
 
       chartInstance3 = new Chart(ctx3, {
         type: 'line',
@@ -1582,7 +1838,7 @@
               borderWidth: 1,
               callbacks: {
                 label: function(context) {
-                  return `${context.dataset.label.split(' ')[0]}: +${context.parsed.y}%`;
+                  return `${context.dataset.label.split(' (')[0]}: +${context.parsed.y}%`;
                 }
               }
             }
@@ -1611,12 +1867,10 @@
     window.addEventListener('DOMContentLoaded', () => {
       // 1. URL 파라미터 또는 localStorage에서 선호 언어 확인
       const urlParams = new URLSearchParams(window.location.search);
-      const urlLang = urlParams.get('lang');
-      const savedLang = localStorage.getItem('site_lang');
+      const urlLang = normalizeLang(urlParams.get('lang'));
+      const savedLang = normalizeLang(localStorage.getItem('site_lang'));
       
-      const initialLang = (urlLang === 'en' || urlLang === 'ko') 
-        ? urlLang 
-        : (savedLang === 'en' || savedLang === 'ko') ? savedLang : 'ko';
+      const initialLang = urlLang || savedLang || 'ko';
 
       // 2. 초기 언어 적용
       setLanguage(initialLang);
