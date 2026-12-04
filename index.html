@@ -1099,6 +1099,42 @@
     </div>
   </footer>
 
+  <!-- 24시간 한·영·중 AI 상담 봇 위젯 (Floating VIP Assistant) -->
+  <div id="vip-bot-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Chat Panel -->
+    <div id="vip-bot-panel" class="hidden w-[340px] sm:w-[375px] max-w-[calc(100vw-24px)] bg-white rounded-2xl shadow-2xl border-2 border-theme-gold overflow-hidden flex flex-col" style="max-height: 540px;">
+      <!-- Panel Header -->
+      <div class="bg-gradient-to-r from-[#4a0905] to-[#8a1c14] text-white px-4 py-3 flex items-center justify-between border-b border-yellow-500/40">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-yellow-400 text-[#4a0905] font-black text-sm flex items-center justify-center shadow">AI</div>
+          <div>
+            <div id="bot-hdr-title" class="text-sm font-black text-yellow-200 leading-tight">명지 3237-9 VIP 상담 봇</div>
+            <div id="bot-hdr-sub" class="text-[11px] text-yellow-100/80">24시간 자동 응대 · KR / EN / CN</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleVipBot()" class="text-yellow-200 hover:text-white text-lg font-bold px-2 py-0.5 rounded hover:bg-white/10 transition">✕</button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="bot-messages" class="p-3.5 space-y-3 overflow-y-auto bg-[#fdfbf7] flex-1 text-xs sm:text-sm" style="min-height: 230px; max-height: 300px;"></div>
+
+      <!-- Quick Reply Chips -->
+      <div id="bot-quick-chips" class="px-3 py-2 bg-amber-50/70 border-t border-amber-200/70 flex flex-wrap gap-1.5"></div>
+
+      <!-- Input Form -->
+      <form onsubmit="handleBotInput(event)" class="p-2.5 bg-white border-t border-gray-200 flex items-center gap-2">
+        <input id="bot-input" type="text" placeholder="궁금한 점을 입력하세요..." class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:border-[#8a1c14]">
+        <button type="submit" id="bot-send-btn" class="bg-[#8a1c14] hover:bg-[#5e100a] text-yellow-300 font-bold text-xs px-3.5 py-2 rounded-xl transition shrink-0">전송</button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button type="button" onclick="toggleVipBot()" class="group flex items-center gap-2 bg-gradient-to-r from-[#4a0905] to-[#8a1c14] hover:from-[#5e100a] hover:to-[#a12218] text-yellow-300 border-2 border-theme-gold px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105 cursor-pointer">
+      <span class="text-lg">💬</span>
+      <span id="bot-fab-label" class="font-black text-xs sm:text-sm whitespace-nowrap">24시간 VIP 상담 봇</span>
+    </button>
+  </div>
+
   <!-- 다국어 딕셔너리 및 차트 연동 스크립트 -->
   <script>
     // i18n 텍스트 딕셔너리
@@ -1921,6 +1957,181 @@
         if (contactInput) contactInput.placeholder = '010-0000-0000 / 위챗 / 이메일';
         if (msgInput) msgInput.placeholder = '관심 사항이나 원하시는 상담 방식을 자유롭게 남겨주세요.';
       }
+
+      // 9. 24시간 VIP 상담 봇 언어 동기화
+      if (typeof syncBotLanguage === 'function') {
+        syncBotLanguage(normalized);
+      }
+    }
+
+    // ====== 24시간 한·영·중 VIP 상담 봇 ======
+    const vipBotData = {
+      ko: {
+        fab: "24시간 VIP 상담 봇",
+        title: "명지 3237-9 VIP 상담 봇",
+        sub: "24시간 자동 응대 · KR / EN / CN",
+        placeholder: "예: 가격, 층수, 병원 가능 여부, 도면 요청...",
+        send: "전송",
+        welcome: "안녕하세요! 부산 명지동 3237-9 프리미엄 상업 부지 전담 AI 비서입니다. 아래 버튼을 누르시거나 궁금한 점을 입력해 주세요.",
+        chips: [
+          { id: "price", label: "💰 가격·공시지가·협의" },
+          { id: "zoning", label: "📐 층수·허용업종(F4)" },
+          { id: "plans", label: "🏗️ 가설계안 A vs B" },
+          { id: "visa", label: "🛂 영구소유권·비자" },
+          { id: "contact", label: "📞 실사·도면 PDF 요청" }
+        ],
+        answers: {
+          price: "💰 <strong>매매가 및 가치 요약</strong><br>• 희망 매매가: <strong>115억 원</strong> (평당 1,939만 원 / ㎡당 586.6만 원)<br>• 2026년 개별공시지가: <strong>약 71.7억 원</strong> (공시가 대비 약 1.6배)<br>• <strong>빠른 계약 시 조건 협의 가능</strong>하며, 장기 임대(Ground Lease)도 열려 있습니다.",
+          zoning: "📐 <strong>공식 지구단위계획 (명지 F4구역)</strong><br>• 용도지역: 일반상업지역 (지목: 대, 1,960.4㎡ / 593평)<br>• 건폐율 <strong>60% 이하</strong> / 용적률 <strong>1,000% 이하</strong> / 층수 <strong>5층~10층</strong><br>• 허용 업종: <strong>병원(의료시설), 오피스텔(업무시설), 일반숙박(호텔 예외 허용)</strong>, 근린생활, 판매, 교육시설 모두 가능!<br>• 도로: 30m·25m·15m 3면 대로변 코너 + 철거 완료 깨끗한 나대지.",
+          plans: "🏗️ <strong>전문 건축사 가설계안 2종 보유</strong><br>• <strong>PLAN A (수익 극대화):</strong> 지하2~지상10층, 연면적 13,143㎡(약 3,976평), 주차 100대 → 병원·오피스텔·사옥·호텔 최적.<br>• <strong>PLAN B (공사비 절감):</strong> 무지하 지상1~5층, 연면적 5,775㎡(약 1,747평), 1~3층 자주식 주차 87대 + 4층 대형식당 + 5층 루프탑 베이커리 카페.<br>※ 상담 신청 시 상세 도면 PDF를 보내드립니다.",
+          visa: "🛂 <strong>100% 영구 소유권 & D-8 비자</strong><br>• 대한민국 민법상 토지·건물 <strong>100% 완전 영구 소유권</strong> (기한 없음, 상속·증여·매각 자유).<br>• 외투법인(FDI) 설립·운영 요건 충족 시 <strong>D-8 투자비자</strong> 및 배우자·미성년 자녀 <strong>F-3 동반비자</strong>, 추후 F-5 영주권 신청 경로 안내 가능.",
+          contact: "📞 <strong>전담 상담 & 도면 PDF 요청</strong><br>• 직통 전화: <a href='tel:82-10-3233-4666' class='underline font-bold text-[#8a1c14]'>82-10-3233-4666</a><br>• 이메일: <a href='mailto:dunhill.kim@gmail.com' class='underline font-bold text-[#8a1c14]'>dunhill.kim@gmail.com</a><br>• 페이지 하단 <strong>위챗 QR</strong> 또는 <strong>1분 간편 상담 폼</strong>에 연락처를 남겨주시면 가설계안 PDF와 티저 자료를 바로 보내드립니다!",
+          fallback: "좋은 질문입니다! 구체적인 조건 협의나 상세 도면(A안·B안 PDF) 안내는 담당자 직통(<strong>82-10-3233-4666</strong> / <strong>dunhill.kim@gmail.com</strong>) 또는 아래 1분 문의 폼으로 남겨주시면 빠르게 답변드리겠습니다."
+        }
+      },
+      en: {
+        fab: "24/7 VIP AI Concierge",
+        title: "Myeongji 3237-9 VIP Assistant",
+        sub: "24/7 Auto Concierge · KR / EN / CN",
+        placeholder: "Ask about price, zoning, plans, visa...",
+        send: "Send",
+        welcome: "Welcome! I am the 24/7 AI Concierge for 3237-9 Myeongji-dong, Busan. Tap a topic below or type your question.",
+        chips: [
+          { id: "price", label: "💰 Price & Valuation" },
+          { id: "zoning", label: "📐 Zoning & 5–10F" },
+          { id: "plans", label: "🏗️ Plan A vs Plan B" },
+          { id: "visa", label: "🛂 Freehold & D-8 Visa" },
+          { id: "contact", label: "📞 Site Visit & PDF" }
+        ],
+        answers: {
+          price: "💰 <strong>Price & Valuation Summary</strong><br>• Offering Price: <strong>₩11.5B KRW (≈ US$8.5M)</strong><br>• 2026 Official Assessed Value: <strong>≈ ₩7.17B KRW (~$5.3M)</strong><br>• Terms negotiable for swift closing; <strong>Long-Term Ground Lease</strong> also available.",
+          zoning: "📐 <strong>Official Zoning (District Plan F4)</strong><br>• General Commercial Zone (1,960.4 ㎡ / 21,101 sq ft / 593 pyeong)<br>• BCR <strong>≤60%</strong> / FAR <strong>≤1,000%</strong> / Height <strong>5 to 10 Stories</strong><br>• Permitted Uses: <strong>Hospital, Officetel, Hotel (general lodging permitted)</strong>, Retail, Office, Education.<br>• 30m·25m·15m 3-sided boulevard corner, fully cleared vacant lot.",
+          plans: "🏗️ <strong>Two Architect-Prepared Pre-Design Studies</strong><br>• <strong>PLAN A (Max Yield):</strong> B2–10F, GFA 13,143 ㎡ (~141,472 sq ft), 100 parking stalls — ideal for hospital, officetel, HQ, or hotel.<br>• <strong>PLAN B (CAPEX Saver):</strong> 1F–5F (No Basement), GFA 5,775 ㎡, 87 drive-in parking stalls + 4F oceanfront dining + 5F rooftop bakery cafe.<br>※ Full blueprint PDFs available upon inquiry.",
+          visa: "🛂 <strong>100% Freehold & D-8 Investor Visa</strong><br>• <strong>100% Full Private Ownership</strong> under South Korean Civil Law (no expiration, unrestricted inheritance/sale).<br>• Establishing a qualifying FDI corporation may provide pathways for <strong>D-8 Visa</strong>, <strong>F-3 dependent family visas</strong>, and future F-5 Permanent Residency.",
+          contact: "📞 <strong>Direct Advisory & Blueprint PDF</strong><br>• Direct Phone: <a href='tel:82-10-3233-4666' class='underline font-bold text-[#8a1c14]'>+82-10-3233-4666</a><br>• Email: <a href='mailto:dunhill.kim@gmail.com' class='underline font-bold text-[#8a1c14]'>dunhill.kim@gmail.com</a><br>• Scan the <strong>QR code</strong> or submit the <strong>1-Minute Inquiry Form</strong> below to receive full Plan A/B PDFs and schedule a site visit!",
+          fallback: "Thank you for your inquiry! For customized pricing negotiation or full architectural PDFs, please contact our advisor directly at <strong>+82-10-3233-4666</strong> / <strong>dunhill.kim@gmail.com</strong> or submit the quick inquiry form below."
+        }
+      },
+      zh: {
+        fab: "24小时 VIP 智能顾问",
+        title: "鸣旨 3237-9 VIP 专属顾问",
+        sub: "24小时中英韩自动应答",
+        placeholder: "请输入价格、层数、医院/酒店、图纸等问题...",
+        send: "发送",
+        welcome: "您好！我是韩国釜山鸣旨洞 3237-9 高端商业净地专属 AI 顾问。请点击下方快捷按钮或直接输入您的问题。",
+        chips: [
+          { id: "price", label: "💰 价格·公示地价·洽谈" },
+          { id: "zoning", label: "📐 层数·允许业态(F4)" },
+          { id: "plans", label: "🏗️ 建筑方案 A vs B" },
+          { id: "visa", label: "🛂 永久产权·D-8签证" },
+          { id: "contact", label: "📞 实地考察·获取图纸" }
+        ],
+        answers: {
+          price: "💰 <strong>价格与估值核心摘要</strong><br>• 挂牌总价：<strong>115亿韩元（约 5,745万元人民币）</strong><br>• 2026年官方公示地价：<strong>约 71.7亿韩元（约 3,580万元）</strong><br>• <strong>诚意快速签约可协商价格</strong>，同时欢迎洽谈长期土地租赁（Ground Lease）。",
+          zoning: "📐 <strong>官方规划指标（鸣旨 F4区）</strong><br>• 用途地域：一般商业用地（1,960.4㎡ / 约 2.94亩 / 593坪）<br>• 建筑密度 <strong>≤60%</strong> / 容积率 <strong>≤1,000%</strong> / 层数 <strong>5层~10层</strong><br>• 允许业态：<strong>医院（医疗机构）、写字楼/公寓（Officetel）、一般住宿（酒店特许）</strong>、高端零售、教育培训均可开发！<br>• 临接 30m·25m·15m 三面主干道转角，已完成拆除的平整净地。",
+          plans: "🏗️ <strong>已完成 2套专业建筑规划方案</strong><br>• <strong>方案 A（收益最大化）：</strong>地下2~地上10层，总建面 13,143㎡，100个车位 — 适合医疗康养、写字楼、酒店或总部大楼。<br>• <strong>方案 B（节省造价）：</strong>无地下室 1~5层，总建面 5,775㎡，1~3层87个自走车位 + 4层海景餐厅 + 5层露台烘焙咖啡馆。<br>※ 联系顾问即可免费获取完整平面图纸 PDF。",
+          visa: "🛂 <strong>100% 永久所有权 & D-8 签证路径</strong><br>• 依据韩国《民法》，依法登记取得土地及建筑 <strong>100%完全所有权</strong>（无固定使用年限，可自由继承与转让）。<br>• 符合条件设立并实际经营外商投资企业（FDI），可申请 <strong>D-8 企业投资签证</strong> 及配偶/未成年子女 <strong>F-3 随行签证</strong>，合规经营后可规划 F-5 永驻资格。",
+          contact: "📞 <strong>专属咨询 & 索取完整图纸 PDF</strong><br>• 直拨电话：<a href='tel:82-10-3233-4666' class='underline font-bold text-[#8a1c14]'>+82-10-3233-4666</a><br>• 电子邮箱：<a href='mailto:dunhill.kim@gmail.com' class='underline font-bold text-[#8a1c14]'>dunhill.kim@gmail.com</a><br>• 扫描页面下方<strong>微信 QR 码</strong>或填写<strong>1分钟快速咨询表</strong>，我们将第一时间发送 A/B 方案图纸与投资摘要书！",
+          fallback: "感谢您的咨询！如需详细价格洽谈、索取 A/B 建筑图纸 PDF 或预约实地考察，请直接致电 <strong>+82-10-3233-4666</strong> / 发送邮件至 <strong>dunhill.kim@gmail.com</strong>，或在页面下方填写1分钟咨询表。"
+        }
+      }
+    };
+
+    let vipBotInitializedLang = null;
+
+    function toggleVipBot() {
+      const panel = document.getElementById('vip-bot-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden') && vipBotInitializedLang !== currentLang) {
+        syncBotLanguage(currentLang);
+      }
+    }
+
+    function appendBotMessage(html, isUser = false) {
+      const box = document.getElementById('bot-messages');
+      if (!box) return;
+      const wrap = document.createElement('div');
+      wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'bg-[#8a1c14] text-white px-3 py-2 rounded-2xl rounded-tr-sm max-w-[85%] leading-relaxed shadow-sm'
+        : 'bg-white text-gray-800 border border-amber-200 px-3 py-2.5 rounded-2xl rounded-tl-sm max-w-[92%] leading-relaxed shadow-sm';
+      bubble.innerHTML = html;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function syncBotLanguage(lang) {
+      const cfg = vipBotData[lang] || vipBotData.ko;
+      vipBotInitializedLang = lang;
+      const fab = document.getElementById('bot-fab-label');
+      const hdrT = document.getElementById('bot-hdr-title');
+      const hdrS = document.getElementById('bot-hdr-sub');
+      const inp = document.getElementById('bot-input');
+      const sendBtn = document.getElementById('bot-send-btn');
+      if (fab) fab.textContent = cfg.fab;
+      if (hdrT) hdrT.textContent = cfg.title;
+      if (hdrS) hdrS.textContent = cfg.sub;
+      if (inp) inp.placeholder = cfg.placeholder;
+      if (sendBtn) sendBtn.textContent = cfg.send;
+
+      const box = document.getElementById('bot-messages');
+      if (box) {
+        box.innerHTML = '';
+        appendBotMessage(cfg.welcome, false);
+      }
+
+      const chipsBox = document.getElementById('bot-quick-chips');
+      if (chipsBox) {
+        chipsBox.innerHTML = '';
+        cfg.chips.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-[11px] font-bold bg-white hover:bg-[#8a1c14] hover:text-yellow-200 text-[#4a0905] border border-amber-300 px-2.5 py-1 rounded-full transition cursor-pointer shadow-xs';
+          btn.textContent = ch.label;
+          btn.onclick = () => sendBotQuick(ch.id, ch.label);
+          chipsBox.appendChild(btn);
+        });
+      }
+    }
+
+    function sendBotQuick(topicId, labelText) {
+      const cfg = vipBotData[currentLang] || vipBotData.ko;
+      appendBotMessage(labelText, true);
+      setTimeout(() => {
+        appendBotMessage(cfg.answers[topicId] || cfg.answers.fallback, false);
+      }, 220);
+    }
+
+    function handleBotInput(event) {
+      event.preventDefault();
+      const inp = document.getElementById('bot-input');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      appendBotMessage(text.replace(/</g, '&lt;').replace(/>/g, '&gt;'), true);
+
+      const lower = text.toLowerCase();
+      const cfg = vipBotData[currentLang] || vipBotData.ko;
+      let key = 'fallback';
+      if (/(가격|얼마|매매|임대|렌트|할인|협의|공시|price|cost|lease|rent|usd|million|价|多少|钱|租|元|韩元)/.test(lower)) {
+        key = 'price';
+      } else if (/(층|건폐|용적|병원|호텔|숙박|오피스텔|용도|허용|도로|zoning|floor|height|hospital|hotel|far|bcr|层|医院|酒店|容积|规划|商业)/.test(lower)) {
+        key = 'zoning';
+      } else if (/(도면|설계|a안|b안|주차|카페|베이커리|식당|plan|design|parking|bakery|cafe|方案|图纸|停车|餐厅|咖啡)/.test(lower)) {
+        key = 'plans';
+      } else if (/(비자|영구|소유|외국인|상속|세금|visa|d-8|freehold|foreign|ownership|签证|永久|产权|继承|外国)/.test(lower)) {
+        key = 'visa';
+      } else if (/(연락|전화|위챗|이메일|실사|방문|상담|pdf|contact|phone|wechat|email|visit|联系|电话|微信|邮箱|考察)/.test(lower)) {
+        key = 'contact';
+      }
+
+      setTimeout(() => {
+        appendBotMessage(cfg.answers[key], false);
+      }, 250);
     }
 
     // 간편 문의 폼 제출 처리 (이메일 앱 연결 + 클립보드 복사)
