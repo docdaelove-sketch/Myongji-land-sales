@@ -496,6 +496,37 @@
             <p data-i18n="daewoo_note" class="text-xs text-gray-400 mt-2">※ 본 이미지는 본 부지에 신축 가능한 상업 건축물 이해를 돕기 위한 개발 컨셉 조감도입니다</p>
           </div>
         </div>
+
+        <!-- Actual Cleared Site Photo Gallery (3 Photos) -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 border border-gray-200 shadow-xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span data-i18n="gallery_badge" class="inline-block bg-emerald-100 text-emerald-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+                ACTUAL SITE PHOTOS · 철거 완료 실사
+              </span>
+              <h4 data-i18n="gallery_title" class="fluid-card-title font-black text-gray-900">
+                📸 현재 부지 실제 현장 사진 (철거·정지 완료)
+              </h4>
+            </div>
+            <p data-i18n="gallery_sub" class="text-xs sm:text-sm text-gray-500 font-medium">
+              30m · 25m · 15m 3면 대로변 코너 · 자갈 포설 및 펜스 정비 완료
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm group">
+              <img src="site-photo-1.jpg" alt="명지동 3237-9 철거 완료 현장 사진 1" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+              <p data-i18n="gallery_cap1" class="text-xs text-gray-600 font-medium p-3 bg-gray-50">① 부지 정면 및 맞은편 메디컬·상업 활성화 상권</p>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm group">
+              <img src="site-photo-2.jpg" alt="명지동 3237-9 철거 완료 현장 사진 2" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+              <p data-i18n="gallery_cap2" class="text-xs text-gray-600 font-medium p-3 bg-gray-50">② 대로변 코너 접도 및 깨끗한 부지 경계 펜스</p>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm group">
+              <img src="site-photo-3.jpg" alt="명지동 3237-9 철거 완료 현장 사진 3" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+              <p data-i18n="gallery_cap3" class="text-xs text-gray-600 font-medium p-3 bg-gray-50">③ 평탄화 완료된 정방형 나대지 및 배후 주거단지</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Google Interactive Map with Land Specs below Map, and Growth Comparison Charts -->
@@ -599,33 +630,73 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- 용도지역 -->
             <div class="bg-white p-4 rounded-xl border border-amber-200/80 shadow-sm space-y-1">
-              <span data-i18n="zoning_c1_label" class="text-xs font-bold text-gray-500 uppercase block">용도지역 · 지목</span>
-              <div data-i18n="zoning_c1_val" class="text-base md:text-lg font-black text-theme-red">일반상업지역 (지목: 대)</div>
-              <p data-i18n="zoning_c1_sub" class="text-xs text-gray-600">도시지역 · 제1종지구단위계획구역 · 도로접합</p>
+              <span data-i18n="zoning_c1_label" class="text-xs font-bold text-gray-500 uppercase block">용도지역 · 지구단위</span>
+              <div data-i18n="zoning_c1_val" class="text-base md:text-lg font-black text-theme-red">일반상업지역 (F4구역)</div>
+              <p data-i18n="zoning_c1_sub" class="text-xs text-gray-600">지목: 대 · 30m/25m/15m 3면 대로변 코너</p>
             </div>
-            <!-- 건폐율 · 용적률 -->
+            <!-- 건폐율 · 용적률 · 층수 -->
             <div class="bg-white p-4 rounded-xl border border-amber-200/80 shadow-sm space-y-1">
-              <span data-i18n="zoning_c2_label" class="text-xs font-bold text-gray-500 uppercase block">건폐율 · 용적률 (법정 기준)</span>
-              <div data-i18n="zoning_c2_val" class="text-base md:text-lg font-black text-gray-900">건폐율 60% / 용적률 1,000%</div>
-              <p data-i18n="zoning_c2_sub" class="text-xs text-gray-600">일반상업지역 기준 (일조권 높이제한 없음)</p>
+              <span data-i18n="zoning_c2_label" class="text-xs font-bold text-gray-500 uppercase block">건폐율 · 용적률 · 층수</span>
+              <div data-i18n="zoning_c2_val" class="text-base md:text-lg font-black text-gray-900">60% / 1,000% (5~10층)</div>
+              <p data-i18n="zoning_c2_sub" class="text-xs text-gray-600">명지주거단지 변경고시 F4 기준 · 일조권 제한 없음</p>
             </div>
-            <!-- 개별공시지가 -->
+            <!-- 허용 업종 -->
             <div class="bg-white p-4 rounded-xl border border-amber-200/80 shadow-sm space-y-1">
-              <span data-i18n="zoning_c3_label" class="text-xs font-bold text-gray-500 uppercase block">개별공시지가 (2026.01)</span>
-              <div data-i18n="zoning_c3_val" class="text-base md:text-lg font-black text-theme-red">총 약 71.7억 원</div>
-              <p data-i18n="zoning_c3_sub" class="text-xs text-gray-600">㎡당 3,656,000원 (평당 약 1,209만 원)</p>
+              <span data-i18n="zoning_c3_label" class="text-xs font-bold text-gray-500 uppercase block">주요 허용 용도</span>
+              <div data-i18n="zoning_c3_val" class="text-base md:text-lg font-black text-theme-red">병원 · 오피스텔 · 호텔</div>
+              <p data-i18n="zoning_c3_sub" class="text-xs text-gray-600">근린생활·판매·교육·업무·의료·일반숙박(예외 허용)</p>
             </div>
-            <!-- 부지 현황 -->
+            <!-- 공시지가 & 현황 -->
             <div class="bg-white p-4 rounded-xl border border-amber-200/80 shadow-sm space-y-1">
-              <span data-i18n="zoning_c4_label" class="text-xs font-bold text-gray-500 uppercase block">현장 현황 · 소유구분</span>
-              <div data-i18n="zoning_c4_val" class="text-base md:text-lg font-black text-emerald-700">철거 완료 나대지 (법인)</div>
-              <p data-i18n="zoning_c4_sub" class="text-xs text-gray-600">건축물 대장 없음 · 즉시 착공 가능</p>
+              <span data-i18n="zoning_c4_label" class="text-xs font-bold text-gray-500 uppercase block">개별공시지가 (2026.01)</span>
+              <div data-i18n="zoning_c4_val" class="text-base md:text-lg font-black text-emerald-700">총 약 71.7억 원</div>
+              <p data-i18n="zoning_c4_sub" class="text-xs text-gray-600">㎡당 3,656,000원 · 철거 완료 나대지(법인)</p>
             </div>
           </div>
 
           <p data-i18n="zoning_note" class="text-xs text-gray-600 leading-relaxed bg-white/80 p-3.5 rounded-xl border border-amber-200/70">
-            ※ 출처: 대한민국 국토교통부 토지이음(eum.go.kr) 열람 기준. 본 필지는 일반상업지역·제1종지구단위계획구역·역사문화환경보존지역·국가산업단지 등에 해당하므로, 실제 건축 시 적용되는 최종 최고층수 및 허용 용도는 관할 지자체(부산 강서구청) 인허가 및 정식 실사에 따릅니다.
+            ※ 출처: 국토교통부 토지이음(eum.go.kr) 및 명지주거단지 지구단위계획 변경고시문(구역번호 F4) 기준. 실제 건축 인허가 시 세부 조건은 관할 지자체(부산 강서구청) 심의 및 정식 실사에 따릅니다.
           </p>
+
+          <!-- 2-C. 건축 가설계안 A안 / B안 비교 (Architect-Prepared Pre-Design Plans) -->
+          <div class="pt-4 border-t border-amber-200/80 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h5 data-i18n="plan_title" class="text-base md:text-lg font-black text-gray-900">
+                🏗️ 전문 건축사사무소 검토 완료: 맞춤형 건축 가설계안 2종 보유
+              </h5>
+              <span data-i18n="plan_badge" class="text-xs font-bold text-theme-red bg-red-50 px-3 py-1 rounded-full border border-red-200 w-fit">
+                상담 시 상세 도면 PDF 제공
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Plan A -->
+              <div class="bg-white p-5 rounded-2xl border-2 border-theme-gold/60 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="planA_tag" class="bg-[#8a1c14] text-yellow-300 text-xs font-black px-2.5 py-1 rounded-full">PLAN A · 수익 극대화형</span>
+                  <span data-i18n="planA_scale" class="text-xs font-black text-gray-700">지하 2층 ~ 지상 10층</span>
+                </div>
+                <h6 data-i18n="planA_h" class="text-base font-black text-gray-900">대형 메디컬 · 오피스텔 · 복합 상가 빌딩 (연면적 약 3,976평)</h6>
+                <ul class="text-xs text-gray-600 space-y-1 leading-relaxed">
+                  <li data-i18n="planA_li1">• <strong>규모:</strong> 총 연면적 13,143.18㎡ (지상 10,283.8㎡ / 용적률 524.58%)</li>
+                  <li data-i18n="planA_li2">• <strong>구성:</strong> 1층 근생 13호실 + 2~10층 각 층 약 314평 대형 공간</li>
+                  <li data-i18n="planA_li3">• <strong>주차:</strong> 총 100대 확보 (자주식 62 + 기계식 38 / 법정 대비 128.8%)</li>
+                </ul>
+              </div>
+              <!-- Plan B -->
+              <div class="bg-white p-5 rounded-2xl border-2 border-emerald-500/50 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span data-i18n="planB_tag" class="bg-emerald-700 text-white text-xs font-black px-2.5 py-1 rounded-full">PLAN B · 공사비 절감형</span>
+                  <span data-i18n="planB_scale" class="text-xs font-black text-gray-700">지상 1층 ~ 5층 (무지하)</span>
+                </div>
+                <h6 data-i18n="planB_h" class="text-base font-black text-gray-900">무지하 자주식 주차 + 초대형 오션뷰 F&B·베이커리 (연면적 약 1,747평)</h6>
+                <ul class="text-xs text-gray-600 space-y-1 leading-relaxed">
+                  <li data-i18n="planB_li1">• <strong>핵심 장점:</strong> 지하 굴착 없이 건축해 공사비·공기 대폭 절감</li>
+                  <li data-i18n="planB_li2">• <strong>구성:</strong> 1~3층 자주식 주차 87대 + 4층 336평 레스토랑 + 5층 300평 루프탑 카페</li>
+                  <li data-i18n="planB_li3">• <strong>규모:</strong> 총 연면적 5,775.06㎡ (건폐율 59.58% / 자주식 주차 극대화)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- 3. 해운대 3개동 vs 명지동 아파트 평당 매매가 비교 분석 차트 -->
@@ -1106,6 +1177,13 @@
         daewoo_desc: "본 부지는 대한민국 1군 건설사(대우건설)가 VIP 모델하우스로 입지를 검증·운영했던 최상급 상업지이며, 현재 기존 건축물 철거가 완료되어 서류상·현장상 모두 깨끗한 나대지(빈 부지) 상태입니다. 별도의 철거 비용·시간이나 임차인 명도 분쟁 없이, 매수 또는 장기 임대 직후 원하시는 플래그십 사옥·병원·리테일·복합 상가로 즉시 신축 착공할 수 있습니다.",
         daewoo_note: "※ 본 이미지는 본 부지에 신축 가능한 상업 건축물 이해를 돕기 위한 개발 컨셉 조감도입니다",
 
+        gallery_badge: "ACTUAL SITE PHOTOS · 철거 완료 실사",
+        gallery_title: "📸 현재 부지 실제 현장 사진 (철거·정지 완료)",
+        gallery_sub: "30m · 25m · 15m 3면 대로변 코너 · 자갈 포설 및 펜스 정비 완료",
+        gallery_cap1: "① 부지 정면 및 맞은편 메디컬·상업 활성화 상권",
+        gallery_cap2: "② 대로변 코너 접도 및 깨끗한 부지 경계 펜스",
+        gallery_cap3: "③ 평탄화 완료된 정방형 나대지 및 배후 주거단지",
+
         map_section_title: "🗺️ 부지 실물 위치 확인 (Google Map)",
         map_section_desc: "부산광역시 강서구 명지동 3237-9 (명지오션시티 수변공원 맞닿은 3면 코너 필지)",
         map_open_btn: "🗺️ 구글 지도에서 크게 보기",
@@ -1130,19 +1208,34 @@
         zoning_badge: "OFFICIAL PUBLIC REGISTRY · 토지이음(eum.go.kr) 공식 확인",
         zoning_title: "📐 공식 토지이용계획 및 건축 개발 제원",
         zoning_date: "2026년 공식 공시 기준",
-        zoning_c1_label: "용도지역 · 지목",
-        zoning_c1_val: "일반상업지역 (지목: 대)",
-        zoning_c1_sub: "도시지역 · 제1종지구단위계획구역 · 도로접합",
-        zoning_c2_label: "건폐율 · 용적률 (법정 기준)",
-        zoning_c2_val: "건폐율 60% / 용적률 1,000%",
-        zoning_c2_sub: "일반상업지역 기준 (일조권 높이제한 없음)",
-        zoning_c3_label: "개별공시지가 (2026.01)",
-        zoning_c3_val: "총 약 71.7억 원",
-        zoning_c3_sub: "㎡당 3,656,000원 (평당 약 1,209만 원)",
-        zoning_c4_label: "현장 현황 · 소유구분",
-        zoning_c4_val: "철거 완료 나대지 (법인)",
-        zoning_c4_sub: "건축물 대장 없음 · 즉시 착공 가능",
-        zoning_note: "※ 출처: 대한민국 국토교통부 토지이음(eum.go.kr) 열람 기준. 본 필지는 일반상업지역·제1종지구단위계획구역·역사문화환경보존지역·국가산업단지 등에 해당하므로, 실제 건축 시 적용되는 최종 최고층수 및 허용 용도는 관할 지자체(부산 강서구청) 인허가 및 정식 실사에 따릅니다.",
+        zoning_c1_label: "용도지역 · 지구단위",
+        zoning_c1_val: "일반상업지역 (F4구역)",
+        zoning_c1_sub: "지목: 대 · 30m/25m/15m 3면 대로변 코너",
+        zoning_c2_label: "건폐율 · 용적률 · 층수",
+        zoning_c2_val: "60% / 1,000% (5~10층)",
+        zoning_c2_sub: "명지주거단지 변경고시 F4 기준 · 일조권 제한 없음",
+        zoning_c3_label: "주요 허용 용도",
+        zoning_c3_val: "병원 · 오피스텔 · 호텔",
+        zoning_c3_sub: "근린생활·판매·교육·업무·의료·일반숙박(예외 허용)",
+        zoning_c4_label: "개별공시지가 (2026.01)",
+        zoning_c4_val: "총 약 71.7억 원",
+        zoning_c4_sub: "㎡당 3,656,000원 · 철거 완료 나대지(법인)",
+        zoning_note: "※ 출처: 국토교통부 토지이음(eum.go.kr) 및 명지주거단지 지구단위계획 변경고시문(구역번호 F4) 기준. 실제 건축 인허가 시 세부 조건은 관할 지자체(부산 강서구청) 심의 및 정식 실사에 따릅니다.",
+
+        plan_title: "🏗️ 전문 건축사사무소 검토 완료: 맞춤형 건축 가설계안 2종 보유",
+        plan_badge: "상담 시 상세 도면 PDF 제공",
+        planA_tag: "PLAN A · 수익 극대화형",
+        planA_scale: "지하 2층 ~ 지상 10층",
+        planA_h: "대형 메디컬 · 오피스텔 · 복합 상가 빌딩 (연면적 약 3,976평)",
+        planA_li1: "• <strong>규모:</strong> 총 연면적 13,143.18㎡ (지상 10,283.8㎡ / 용적률 524.58%)",
+        planA_li2: "• <strong>구성:</strong> 1층 근생 13호실 + 2~10층 각 층 약 314평 대형 공간",
+        planA_li3: "• <strong>주차:</strong> 총 100대 확보 (자주식 62 + 기계식 38 / 법정 대비 128.8%)",
+        planB_tag: "PLAN B · 공사비 절감형",
+        planB_scale: "지상 1층 ~ 5층 (무지하)",
+        planB_h: "무지하 자주식 주차 + 초대형 오션뷰 F&B·베이커리 (연면적 약 1,747평)",
+        planB_li1: "• <strong>핵심 장점:</strong> 지하 굴착 없이 건축해 공사비·공기 대폭 절감",
+        planB_li2: "• <strong>구성:</strong> 1~3층 자주식 주차 87대 + 4층 336평 레스토랑 + 5층 300평 루프탑 카페",
+        planB_li3: "• <strong>규모:</strong> 총 연면적 5,775.06㎡ (건폐율 59.58% / 자주식 주차 극대화)",
 
         chart2_h5: "해운대구 주요 3개동 대비 강서구 명지동 아파트 평당 매매가 비교",
         chart2_desc: "부산 전통 부촌(해운대 우동·중동·재송동) 대비 명지동의 독보적인 가격 경쟁력 및 미래 밸류에이션 상승 여력",
@@ -1315,6 +1408,13 @@
         daewoo_desc: "Previously selected and operated by a Tier-1 Korean builder (Daewoo E&C) as a flagship VIP pavilion, the parcel is now fully cleared and registered as a clean vacant lot (no existing structures). Buyers or long-term ground lessees can break ground immediately for a bespoke headquarters, medical center, retail flagship, or mixed-use complex—with zero demolition cost or tenant eviction hurdles.",
         daewoo_note: "※ Conceptual architectural rendering illustrating potential commercial development on this parcel",
 
+        gallery_badge: "ACTUAL SITE PHOTOS · Cleared Vacant Lot",
+        gallery_title: "📸 Actual Site Photos (Demolition & Grading Complete)",
+        gallery_sub: "30m · 25m · 15m 3-Sided Boulevard Corner · Gravel-Graded & Fenced",
+        gallery_cap1: "① Frontage facing established medical & commercial strip",
+        gallery_cap2: "② Corner boulevard frontage and clean perimeter fencing",
+        gallery_cap3: "③ Level rectangular cleared parcel with residential catchment",
+
         map_section_title: "🗺️ Geographic Verification & Site Location (Google Map)",
         map_section_desc: "3237-9 Myeongji-dong, Gangseo-gu, Busan (3-sided corner parcel fronting Myeongji Ocean City Waterfront Park)",
         map_open_btn: "🗺️ Open in Google Maps",
@@ -1339,19 +1439,34 @@
         zoning_badge: "OFFICIAL PUBLIC REGISTRY · Verified via eum.go.kr",
         zoning_title: "📐 Official Land Use & Development Specifications",
         zoning_date: "2026 Official Registry",
-        zoning_c1_label: "Zoning · Land Category",
-        zoning_c1_val: "General Commercial Zone (Building Lot)",
-        zoning_c1_sub: "Urban Area · Type-1 District Unit Plan · Road Frontage",
-        zoning_c2_label: "Statutory BCR / FAR",
-        zoning_c2_val: "BCR 60% / FAR 1,000%",
-        zoning_c2_sub: "General Commercial standard (No sunlight height limit)",
-        zoning_c3_label: "Official Assessed Value (Jan 2026)",
-        zoning_c3_val: "≈ ₩7.17B KRW (~US$5.3M)",
-        zoning_c3_sub: "₩3,656,000 / ㎡ (≈ ₩12.09M / pyeong)",
-        zoning_c4_label: "Site Status · Ownership",
-        zoning_c4_val: "Cleared Vacant Lot (Corporate)",
-        zoning_c4_sub: "No registered structures · Ready to break ground",
-        zoning_note: "※ Source: Ministry of Land, Infrastructure and Transport Land Use Portal (eum.go.kr). As the parcel lies within a Type-1 District Unit Plan, Historic & Cultural Environment Preservation Zone, and National Industrial Complex, final height limits and permitted uses are subject to Gangseo-gu Office permitting and formal due diligence.",
+        zoning_c1_label: "Zoning · District Plan",
+        zoning_c1_val: "General Commercial (Zone F4)",
+        zoning_c1_sub: "Building Lot · 30m / 25m / 15m 3-Sided Boulevard Corner",
+        zoning_c2_label: "BCR · FAR · Height Limit",
+        zoning_c2_val: "60% / 1,000% (5–10 Stories)",
+        zoning_c2_sub: "Myeongji District Plan F4 · No sunlight height restriction",
+        zoning_c3_label: "Key Permitted Uses",
+        zoning_c3_val: "Hospital · Officetel · Hotel",
+        zoning_c3_sub: "Retail, Medical, Education, Office & General Lodging (permitted)",
+        zoning_c4_label: "Official Assessed Value (2026)",
+        zoning_c4_val: "≈ ₩7.17B KRW (~US$5.3M)",
+        zoning_c4_sub: "₩3,656,000 / ㎡ · Cleared Vacant Lot (Corporate)",
+        zoning_note: "※ Source: Ministry of Land Portal (eum.go.kr) & Myeongji Residential Complex District Unit Plan Amendment (Zone F4). Final building permits and detailed specifications are subject to Gangseo-gu Office review and formal due diligence.",
+
+        plan_title: "🏗️ Two Architect-Prepared Pre-Design Massing Studies Available",
+        plan_badge: "Full CAD/PDF Blueprints Available Upon Inquiry",
+        planA_tag: "PLAN A · Max Yield Building",
+        planA_scale: "B2 to 10F (10 Stories)",
+        planA_h: "Flagship Medical, Officetel & Retail Tower (GFA ~141,472 sq ft / 3,976 pyeong)",
+        planA_li1: "• <strong>Scale:</strong> Total GFA 13,143.18 ㎡ (Above-ground 10,283.8 ㎡ / FAR 524.58%)",
+        planA_li2: "• <strong>Layout:</strong> 13 ground-floor retail units + 2F–10F ~1,037 ㎡ per floor",
+        planA_li3: "• <strong>Parking:</strong> 100 total spaces (62 self-park + 38 mechanical / 128.8% of statutory req.)",
+        planB_tag: "PLAN B · Cost-Optimized F&B",
+        planB_scale: "1F to 5F (No Basement)",
+        planB_h: "Zero-Excavation Drive-In Parking + Oceanfront Mega F&B & Bakery (GFA ~62,162 sq ft)",
+        planB_li1: "• <strong>Key Edge:</strong> Eliminates basement excavation to drastically cut CAPEX & build time",
+        planB_li2: "• <strong>Layout:</strong> 1F–3F 87 self-parking stalls + 4F 1,110 ㎡ dining + 5F 991 ㎡ rooftop bakery cafe",
+        planB_li3: "• <strong>Scale:</strong> Total GFA 5,775.06 ㎡ (BCR 59.58% / Maximized visitor parking convenience)",
 
         chart2_h5: "Apartment Price per Pyeong: Haeundae 3 Prime Districts vs. Myeongji-dong",
         chart2_desc: "Residential apartment price gap between Busan's established luxury coastal districts (Haeundae U-dong, Jung-dong, Jaesong-dong) and Myeongji-dong, illustrating Myeongji's entry-price advantage",
@@ -1524,6 +1639,13 @@
         daewoo_desc: "本地块曾由韩国一线大型建筑商（大宇建设）选址并运营高端VIP展馆，目前已全面完成原有建筑拆除，登记与现场均为平整净地（无既有建筑物）。买家或长期承租方无需承担额外拆除费用与租户清场风险，签约后即可直接规划建设企业总部、医疗康养中心、高端零售旗舰店或综合商业大楼。",
         daewoo_note: "※ 本图片为展示地块商业开发潜力的建筑概念效果示意图",
 
+        gallery_badge: "ACTUAL SITE PHOTOS · 已拆除净地实拍",
+        gallery_title: "📸 当前地块实景照片（已全面完成拆除平整）",
+        gallery_sub: "临接 30米 · 25米 · 15米 三面主干道转角 · 碎石铺装及围栏整备完毕",
+        gallery_cap1: "① 地块正面及对面已成熟的医疗与商业活跃商圈",
+        gallery_cap2: "② 宽阔三面主干道转角临街面及整齐边界围栏",
+        gallery_cap3: "③ 平整方正的商业净地与周边成熟大型居住社区",
+
         map_section_title: "🗺️ 地块实际位置确认 (Google Map)",
         map_section_desc: "釜山广域市江西区（Gangseo-gu）鸣旨洞 3237-9（紧邻鸣旨海洋城水滨公园的三面转角商业地块）",
         map_open_btn: "🗺️ 在谷歌地图中查看大图",
@@ -1548,19 +1670,34 @@
         zoning_badge: "OFFICIAL PUBLIC REGISTRY · 韩国国土交通部官方平台(eum.go.kr)核验",
         zoning_title: "📐 官方土地利用规划与建筑开发参数",
         zoning_date: "2026年官方公示基准",
-        zoning_c1_label: "用途地域 · 地目",
-        zoning_c1_val: "一般商业用地（地目：宅基地/大）",
-        zoning_c1_sub: "城市区域 · 第一类地区单位规划区 · 临接道路",
-        zoning_c2_label: "建筑密度 · 容积率（法定基准）",
-        zoning_c2_val: "建筑密度 60% / 容积率 1,000%",
-        zoning_c2_sub: "一般商业区法定基准（无日照权限高限制）",
-        zoning_c3_label: "官方公示地价 (2026.01)",
-        zoning_c3_val: "总计约 71.7亿韩元（约3,580万元）",
-        zoning_c3_sub: "每㎡ 3,656,000韩元（约1,209万韩元/坪）",
-        zoning_c4_label: "地块现状 · 权属类别",
-        zoning_c4_val: "已拆除平整净地（法人名下）",
-        zoning_c4_sub: "无登记建筑物 · 可直接启动规划报建",
-        zoning_note: "※ 数据来源：韩国国土交通部土地利用规划官方平台（eum.go.kr）。本地块涉及第一类地区单位规划区、历史文化环境保存区及国家产业园区等规定，实际开发时的最终限高与允许业态须以釜山江西区厅官方审批及正式尽职调查为准。",
+        zoning_c1_label: "用途地域 · 规划区号",
+        zoning_c1_val: "一般商业用地（F4区）",
+        zoning_c1_sub: "地目：宅基地(大) · 临接30m/25m/15m三面主干道",
+        zoning_c2_label: "建筑密度 · 容积率 · 层数",
+        zoning_c2_val: "60% / 1,000%（5~10层）",
+        zoning_c2_sub: "鸣旨居住区规划变更公告F4标准 · 无日照限高",
+        zoning_c3_label: "主要允许开发业态",
+        zoning_c3_val: "医院 · 写字楼/公寓 · 酒店",
+        zoning_c3_sub: "商业零售、医疗机构、教育培训、办公及一般住宿（特许）",
+        zoning_c4_label: "官方公示地价 (2026.01)",
+        zoning_c4_val: "总计约 71.7亿韩元（约3,580万元）",
+        zoning_c4_sub: "每㎡ 3,656,000韩元 · 已拆除平整净地（法人）",
+        zoning_note: "※ 数据来源：韩国国土交通部土地利用规划平台（eum.go.kr）及鸣旨居住区第一类地区单位规划变更公告（F4区）。具体报建细则须以釜山江西区厅官方审批及尽职调查为准。",
+
+        plan_title: "🏗️ 韩国专业建筑事务所已完成 2套定制建筑规划方案",
+        plan_badge: "咨询即可获取完整平面图纸 PDF",
+        planA_tag: "方案 A · 收益最大化型",
+        planA_scale: "地下2层 ~ 地上10层",
+        planA_h: "大型医疗 · 办公/酒店式公寓 · 综合商业大楼（总建面约 13,143㎡）",
+        planA_li1: "• <strong>建筑规模：</strong>总建筑面积 13,143.18㎡（地上 10,283.8㎡ / 容积率 524.58%）",
+        planA_li2: "• <strong>空间布局：</strong>1层13间临街旺铺 + 2~10层每层约 1,037㎡ 整层大空间",
+        planA_li3: "• <strong>停车配套：</strong>共规划100个车位（自走式62 + 机械式38 / 达法定标准128.8%）",
+        planB_tag: "方案 B · 节省建造成本型",
+        planB_scale: "地上1层 ~ 5层（无地下室）",
+        planB_h: "无地下室自走停车 + 超大型海景餐饮·烘焙旗舰馆（总建面约 5,775㎡）",
+        planB_li1: "• <strong>核心优势：</strong>免去地下开挖工程，大幅降低建筑造价并显著缩短工期",
+        planB_li2: "• <strong>空间布局：</strong>1~3层87个自走式车位 + 4层1,110㎡高端餐厅 + 5层991㎡露台烘焙咖啡馆",
+        planB_li3: "• <strong>建筑规模：</strong>总建筑面积 5,775.06㎡（建筑密度 59.58% / 极致停车体验）",
 
         chart2_h5: "海云台区主要3个洞 vs 釜山江西区鸣旨洞公寓每坪售价对比",
         chart2_desc: "对比釜山传统海滨富人区（海云台佑洞·中洞·栽松洞）住宅行情，展现鸣旨洞显著的价格优势与成长空间",
